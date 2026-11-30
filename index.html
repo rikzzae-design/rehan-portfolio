@@ -65,8 +65,8 @@ h2{font-size:clamp(30px,5vw,48px);line-height:1.08;letter-spacing:-.075em;margin
 .info{padding:15px 17px 16px}
 .info h4{font-size:14px;margin:0;font-weight:800;letter-spacing:-.025em}
 .info p{font:10px "DM Mono",monospace;color:var(--muted);margin:4px 0 0;text-transform:uppercase;letter-spacing:.08em}
-.more-btn{width:max-content;margin:14px 0 0 auto;padding:4px 0 2px 12px;border:0;border-radius:12px;background:transparent;font:700 12px Manrope;cursor:pointer;display:flex;flex-direction:row;align-items:center;gap:10px;transition:transform .2s}
-.more-btn:hover{transform:translateY(-2px)}
+.more-btn{width:100%;min-height:100%;min-height:260px;margin:0;padding:18px;border:1px dashed var(--line);border-radius:16px;background:rgba(255,255,255,.28);font:700 12px Manrope;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;transition:transform .2s,border-color .2s,background .2s}
+.more-btn:hover{transform:translateY(-2px);border-color:#c5bdf4;background:rgba(255,255,255,.75)}
 .more-btn span{color:var(--muted);font-weight:700}
 .more-btn i{font-style:normal;color:var(--accent);font-size:21px;font-weight:500;width:42px;height:42px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;background:var(--paper);transition:background .2s,border-color .2s}
 .more-btn:hover i{background:#fff;border-color:#c5bdf4}
@@ -218,7 +218,7 @@ function card(w){
  const img=m?'<img src="https://drive.google.com/thumbnail?id='+m[1]+'&sz=w900" alt="" loading="lazy" onerror="this.remove()">':'';
  return '<article class="work" role="button" tabindex="0" data-id="'+(m?m[1]:"")+'" data-url="'+w.url+'" aria-label="Play '+w.title+'"><div class="thumb">'+img+'<span class="play">▶</span></div><div class="info"><h4>'+w.title+'</h4><p>'+w.type+'</p></div></article>';
 }
-$("cats").innerHTML=CATS.map((c,i)=>'<div class="category"><div class="category-top"><h3>'+c.name+'</h3><span>0'+(i+1)+' / SELECTED WORK</span></div><div class="work-grid">'+card(c.featured)+c.list.slice(0,2).map(card).join("")+'</div><button class="more-btn" data-i="'+i+'"><span>'+c.more+'</span><i>+</i></button></div>').join("");
+$("cats").innerHTML=CATS.map((c,i)=>'<div class="category"><div class="category-top"><h3>'+c.name+'</h3><span>0'+(i+1)+' / SELECTED WORK</span></div><div class="work-grid">'+card(c.featured)+c.list.slice(0,2).map(card).join("")+'<button class="more-btn" data-i="'+i+'"><span>'+c.more+'</span><i>+</i></button></div></div>').join("");
 document.addEventListener("click",e=>{
  const more=e.target.closest(".more-btn"),work=e.target.closest(".work"),close=e.target.closest("[data-close]");
  if(more){const c=CATS[more.dataset.i];$("sheet-t").textContent=c.more;$("sheet-g").innerHTML=c.list.slice(2).map(card).join("");$("sheet").classList.add("show");$("sheet").setAttribute("aria-hidden","false");return;}
