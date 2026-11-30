@@ -218,10 +218,10 @@ function card(w){
  const img=m?'<img src="https://drive.google.com/thumbnail?id='+m[1]+'&sz=w900" alt="" loading="lazy" onerror="this.remove()">':'';
  return '<article class="work" role="button" tabindex="0" data-id="'+(m?m[1]:"")+'" data-url="'+w.url+'" aria-label="Play '+w.title+'"><div class="thumb">'+img+'<span class="play">▶</span></div><div class="info"><h4>'+w.title+'</h4><p>'+w.type+'</p></div></article>';
 }
-$("cats").innerHTML=CATS.map((c,i)=>'<div class="category"><div class="category-top"><h3>'+c.name+'</h3><span>0'+(i+1)+' / SELECTED WORK</span></div><div class="work-grid">'+card(c.featured)+'</div><button class="more-btn" data-i="'+i+'"><span>'+c.more+'</span><i>+</i></button></div>').join("");
+$("cats").innerHTML=CATS.map((c,i)=>'<div class="category"><div class="category-top"><h3>'+c.name+'</h3><span>0'+(i+1)+' / SELECTED WORK</span></div><div class="work-grid">'+card(c.featured)+card(c.list[0])+'</div><button class="more-btn" data-i="'+i+'"><span>'+c.more+'</span><i>+</i></button></div>').join("");
 document.addEventListener("click",e=>{
  const more=e.target.closest(".more-btn"),work=e.target.closest(".work"),close=e.target.closest("[data-close]");
- if(more){const c=CATS[more.dataset.i];$("sheet-t").textContent=c.more;$("sheet-g").innerHTML=c.list.map(card).join("");$("sheet").classList.add("show");$("sheet").setAttribute("aria-hidden","false");return;}
+ if(more){const c=CATS[more.dataset.i];$("sheet-t").textContent=c.more;$("sheet-g").innerHTML=c.list.slice(1).map(card).join("");$("sheet").classList.add("show");$("sheet").setAttribute("aria-hidden","false");return;}
  if(work&&work.dataset.id){$("frame").src="https://drive.google.com/file/d/"+work.dataset.id+"/preview";$("mlink").href=work.dataset.url;$("player").classList.add("show");$("player").setAttribute("aria-hidden","false");return;}
  if(close){closePanel(close.dataset.close);return;}
  if(e.target.id==="sheet")closePanel("sheet");
