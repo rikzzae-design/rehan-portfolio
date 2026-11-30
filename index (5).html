@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f7f4">
+<meta name="description" content="Rehan is a video editor working across anime, gaming and talking-head content. Explore selected edits and get in touch.">
+<title>Rehan | Video Editor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f7f4;--paper:#fff;--ink:#171717;--muted:#686862;--soft:#eeeee9;--line:#deded7;--accent:#6c55e8;--max:1080px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,Arial,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+.cursor-glow{position:fixed;left:0;top:0;width:360px;height:360px;border-radius:50%;pointer-events:none;z-index:-1;background:radial-gradient(circle,rgba(108,85,232,.09),rgba(108,85,232,0) 68%);transform:translate(-50%,-50%);will-change:transform}
+.shell{width:min(var(--max),calc(100% - 48px));margin:auto}
+header{padding:24px 0 0}
+nav{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:0 0 24px;border-bottom:1px solid var(--line)}
+.brand{font-size:17px;font-weight:800;letter-spacing:-.06em;text-decoration:none}
+.navlinks{display:flex;gap:28px}
+.navlinks a{text-decoration:none;color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.04em;transition:color .2s}
+.navlinks a:hover{color:var(--accent)}
+.hero{min-height:470px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:76px 0 68px}
+.eyebrow,.kicker{font:500 11px "DM Mono",monospace;text-transform:uppercase;letter-spacing:.14em;color:var(--muted)}
+.eyebrow{margin:0 0 22px}
+h1{font-size:clamp(50px,8vw,88px);line-height:1.12;letter-spacing:-.065em;font-weight:800;margin:0;max-width:1000px}
+h1 .accent{color:var(--accent)}
+.hero-copy{max-width:550px;color:var(--muted);font-size:15px;line-height:1.85;margin:28px auto 0}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:999px;text-decoration:none;font-size:12px;font-weight:800;transition:transform .2s,background .2s,border-color .2s}
+.button:hover{transform:translateY(-2px)}
+.button.primary{background:var(--ink);color:#fff}
+.button.secondary{border:1px solid var(--line);background:transparent}
+.button.secondary:hover{border-color:var(--ink)}
+section{padding:76px 0;border-top:1px solid var(--line);text-align:center}
+.section-head{margin:0 auto 34px;max-width:650px}
+.kicker{margin:0 0 10px}
+h2{font-size:clamp(30px,5vw,48px);line-height:1.08;letter-spacing:-.075em;margin:0;font-weight:800}
+.section-intro{color:var(--muted);font-size:14px;margin:14px auto 0;max-width:540px}
+.about-wrap{max-width:760px;margin:auto}
+.about-text{font-size:clamp(15px,2vw,17px);line-height:1.95;color:#454540;margin:0 auto;max-width:720px}
+.about-text p{margin:0 0 18px}
+.about-text p:last-child{margin-bottom:0}
+.about-text strong{color:var(--ink);font-weight:800}
+.about-meta{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:26px}
+.pill{border:1px solid var(--line);background:rgba(255,255,255,.6);padding:8px 13px;border-radius:999px;font:11px "DM Mono",monospace;color:var(--muted)}
+.work-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;text-align:left}
+.work-grid:has(> .work:only-child){grid-template-columns:minmax(0,532px);justify-content:center}
+.category{margin:0 0 46px}
+.category:last-child{margin-bottom:0}
+.category-top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 16px}
+.category-top h3{font-size:19px;letter-spacing:-.05em;margin:0}
+.category-top span{font:11px "DM Mono",monospace;color:var(--muted)}
+.work{display:block;text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:16px;overflow:hidden;cursor:pointer;transition:transform .25s,border-color .25s,box-shadow .25s}
+.work:hover{transform:translateY(-4px);border-color:#c5bdf4;box-shadow:0 18px 40px rgba(20,20,20,.07)}
+.thumb{position:relative;aspect-ratio:16/9;background:#e9e8e3;overflow:hidden;display:grid;place-items:center}
+.thumb img{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;transition:transform .5s}
+.work:hover .thumb img{transform:scale(1.035)}
+.thumb:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.24),transparent 55%)}
+.play{position:relative;z-index:1;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.92);color:#171717;font-size:15px;padding-left:3px;box-shadow:0 5px 24px rgba(0,0,0,.12);transition:transform .2s}
+.work:hover .play{transform:scale(1.08)}
+.info{padding:15px 17px 16px}
+.info h4{font-size:14px;margin:0;font-weight:800;letter-spacing:-.025em}
+.info p{font:10px "DM Mono",monospace;color:var(--muted);margin:4px 0 0;text-transform:uppercase;letter-spacing:.08em}
+.more-btn{width:max-content;margin:14px auto 0;padding:4px 12px 2px;border:0;border-radius:12px;background:transparent;font:700 12px Manrope;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:7px;transition:transform .2s}
+.more-btn:hover{transform:translateY(-2px)}
+.more-btn span{color:var(--muted);font-weight:700}
+.more-btn i{font-style:normal;color:var(--accent);font-size:21px;font-weight:500;width:42px;height:42px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;background:var(--paper);transition:background .2s,border-color .2s}
+.more-btn:hover i{background:#fff;border-color:#c5bdf4}
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;text-align:left}
+.process-card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;min-height:150px}
+.process-num{font:11px "DM Mono",monospace;color:var(--accent)}
+.process-card h3{font-size:15px;letter-spacing:-.04em;margin:18px 0 7px}
+.process-card p{font-size:12px;line-height:1.7;color:var(--muted);margin:0}
+.deadline{max-width:700px;margin:24px auto 0;padding:17px 20px;border-radius:12px;background:#eeecfb;color:#51449a;font-size:13px;font-weight:700}
+.contact-card{max-width:650px;margin:0 auto;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:12px;text-align:left}
+.contact-row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 14px;text-decoration:none;border-bottom:1px solid var(--soft);transition:color .2s}
+.contact-row:last-child{border-bottom:0}
+.contact-row:hover{color:var(--accent)}
+.contact-row b{font-size:13px}
+.contact-row small{font:11px "DM Mono",monospace;color:var(--muted)}
+footer{padding:28px 0 38px;text-align:center;color:var(--muted);font:10px "DM Mono",monospace;border-top:1px solid var(--line)}
+.overlay{position:fixed;inset:0;z-index:20;background:rgba(12,12,14,.88);display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.overlay.show{opacity:1;visibility:visible}
+.player-frame{position:relative;width:min(100%,1100px);aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;box-shadow:0 24px 90px rgba(0,0,0,.4)}
+.player-frame iframe{width:100%;height:100%;border:0}
+.close{position:absolute;top:14px;right:14px;z-index:2;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.55);color:white;font-size:20px;cursor:pointer}
+.open-drive{position:absolute;bottom:12px;right:14px;z-index:2;color:white;font-size:11px;background:rgba(0,0,0,.65);padding:7px 10px;border-radius:20px;text-decoration:none}
+.list-modal{position:fixed;inset:0;z-index:19;background:rgba(12,12,14,.7);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:.2s}
+.list-modal.show{opacity:1;visibility:visible}
+.modal-box{width:min(760px,100%);max-height:85vh;overflow:auto;background:var(--bg);border-radius:18px;padding:24px;border:1px solid var(--line)}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.modal-head h3{margin:0;font-size:20px;letter-spacing:-.05em}
+.modal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.modal-grid .info{padding:12px}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
+.reveal.visible{opacity:1;transform:none}
+@media(max-width:700px){
+ .shell{width:min(100% - 32px,var(--max))}
+ nav{padding-bottom:18px}.navlinks{gap:14px}.navlinks a{font-size:10px}
+ .hero{min-height:400px;padding:64px 0 58px}
+ h1{font-size:clamp(44px,9vw,64px);line-height:1.1;letter-spacing:-.06em}
+ section{padding:58px 0}
+ .work-grid{grid-template-columns:1fr;gap:12px}
+ .process-grid{grid-template-columns:repeat(2,1fr)}
+ .process-card{min-height:135px;padding:16px}
+ .category-top h3{font-size:17px}
+ .overlay{padding:14px}.player-frame{border-radius:10px}
+}
+@media(max-width:420px){
+ .navlinks{gap:10px}.navlinks a{font-size:9px}
+ .process-grid{grid-template-columns:1fr 1fr}
+ .contact-row{padding:14px 10px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+ .cursor-glow{display:none}
+ .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="cursor-glow" id="glow"></div>
+<div class="shell">
+<header>
+<nav>
+<a class="brand" href="#">REHAN<span style="color:var(--accent)">.</span></a>
+<div class="navlinks"><a href="#about">ABOUT</a><a href="#work">WORK</a><a href="#process">PROCESS</a><a href="#contact">CONTACT</a></div>
+</nav>
+</header>
+<main>
+<section class="hero" style="border:0">
+<p class="eyebrow">VIDEO EDITOR · GAMING · TALKING HEAD</p>
+<h1>Editing that<br><span class="accent">keeps you watching.</span></h1>
+<p class="hero-copy">I'm Rehan. I shape raw footage into clear, engaging videos through thoughtful pacing, sound design and storytelling.</p>
+<div class="actions"><a class="button primary" href="#work">Explore my work ↗</a><a class="button secondary" href="#contact">Let's talk</a></div>
+</section>
+
+<section id="about" class="reveal">
+<div class="section-head"><p class="kicker">A LITTLE ABOUT ME</p><h2>The person behind the edits.</h2></div>
+<div class="about-wrap">
+<div class="about-text">
+<p>My journey started in <strong>2019</strong> with my own gaming channel. That curiosity grew into video editing, from anime edits on Instagram to gaming and talking-head projects.</p>
+<p>With <strong>2+ years of editing experience</strong>, I focus on pacing, storytelling and sound design. I keep communication clear, share progress during the edit and make sure the final video matches the creator's vision.</p>
+<p>I take deadlines seriously and make it a priority to deliver every project <strong>ahead of schedule</strong>.</p>
+</div>
+<div class="about-meta"><span class="pill">2+ YEARS EXPERIENCE</span><span class="pill">ANIME · GAMING · TALKING HEAD</span><span class="pill">CLEAR COMMUNICATION</span></div>
+</div>
+</section>
+
+<section id="work" class="reveal">
+<div class="section-head"><p class="kicker">SELECTED PROJECTS</p><h2>Work speaks louder.</h2><p class="section-intro">A selection of edits across different formats and styles. Select a project to watch.</p></div>
+<div id="cats"></div>
+</section>
+
+<section id="process" class="reveal">
+<div class="section-head"><p class="kicker">NO GUESSWORK</p><h2>A clear process, start to finish.</h2><p class="section-intro">A straightforward workflow keeps the project moving and everyone on the same page.</p></div>
+<div class="process-grid">
+<div class="process-card"><span class="process-num">01 / BRIEF</span><h3>Understand the vision</h3><p>You share the footage, references and what you want the video to achieve.</p></div>
+<div class="process-card"><span class="process-num">02 / EDIT</span><h3>Work in progress</h3><p>I start editing and share progress updates so you know how things are moving.</p></div>
+<div class="process-card"><span class="process-num">03 / FEEDBACK</span><h3>Refine the details</h3><p>You share your feedback and I make the agreed revisions.</p></div>
+<div class="process-card"><span class="process-num">04 / DELIVERY</span><h3>Final handoff</h3><p>I deliver the finished video in the agreed format and timeline.</p></div>
+</div>
+<p class="deadline">I respect your time and plan my work around the agreed deadline, aiming to deliver ahead of schedule whenever possible.</p>
+</section>
+
+<section id="contact" class="reveal">
+<div class="section-head"><p class="kicker">HAVE A PROJECT?</p><h2>Let's make it happen.</h2><p class="section-intro">Tell me what you're working on. I'm open to discussing new editing projects.</p></div>
+<div class="contact-card">
+
+<a class="contact-row" href="mailto:rikzzae@gmail.com"><b>Email</b><small>rikzzae@gmail.com ↗</small></a>
+<a class="contact-row" href="https://instagram.com/rikzz.ae" target="_blank" rel="noopener"><b>Instagram</b><small>@rikzz.ae ↗</small></a>
+<button class="contact-row" id="dc" style="width:100%;background:none;border:0;cursor:pointer;text-align:left"><b>Discord</b><small id="dct">rikzz.ae · tap to copy</small></button>
+</div>
+</section>
+</main>
+<footer>© <span id="yr"></span> REHAN · VIDEO EDITOR</footer>
+</div>
+
+<div class="overlay" id="player" aria-hidden="true">
+<button class="close" data-close="player" aria-label="Close video">×</button>
+<div class="player-frame"><iframe id="frame" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Selected portfolio video"></iframe></div>
+<a class="open-drive" id="mlink" target="_blank" rel="noopener">Open in Google Drive ↗</a>
+</div>
+<div class="list-modal" id="sheet" aria-hidden="true">
+<div class="modal-box"><div class="modal-head"><h3 id="sheet-t"></h3><button class="close" data-close="sheet" style="position:static;background:#171717;color:#fff" aria-label="Close project list">×</button></div><div class="modal-grid" id="sheet-g"></div></div>
+</div>
+
+<script>
+var D="https://drive.google.com/file/d/", S="/view?usp=drivesdk";
+var CATS = [
+  {name:"Gaming Videos", more:"More Gaming Videos",
+   featured:{title:"Gaming Edit 1", type:"Gaming Video", url:D+"1HkMDa3E_HAjW5ZY8QIvwJ4k1TLkghrSj"+S},
+   list:[
+    {title:"Gaming Edit 2", type:"Gaming Video", url:D+"1biP3lAc3tR8iXOzep9edmk5AjDRLrzZQ"+S},
+    {title:"Gaming Edit 3", type:"Gaming Video", url:D+"1vlLQXPGEXxgBvt6Qwbr_8qMdCyi8cy-V"+S},
+    {title:"Gaming Edit 4", type:"Gaming Video", url:D+"1KJEK3PoXlL8Bz3BBK8QcKN9w0pPxYJwB"+S},
+    {title:"Gaming Edit 5", type:"Gaming Video", url:D+"1yAh9pj-d_kQ5GpkD36cPKUkGl7msDNLp"+S}]},
+  {name:"Motion Graphics", more:"More Motion Graphics",
+   featured:{title:"Anime Edit", type:"Motion Graphics", url:D+"14Bqalapc3lMG563-Q4h6qBbIwQXmEPpC"+S},
+   list:[
+    {title:"Motion Graphics 2", type:"Motion Graphics", url:D+"1VaY3MYcKD92z4TM443QkHv_Z24_wGHvr"+S},
+    {title:"Motion Graphics 3", type:"Motion Graphics", url:D+"1At2FmN_SakKPJVJOiNeaDlVqV36jIrPW"+S}]},
+  {name:"Talking Head Videos", more:"More Talking Head Videos",
+   featured:{title:"Talking Head 1", type:"Talking Head", url:D+"1rbeidVC5_Q93Mcl5lR0i9iQ7fFMNxKAY"+S},
+   list:[
+    {title:"Talking Head 2", type:"Talking Head", url:D+"1aypvGxQ7cr20zt6bXpatHLUZok5O7-WL"+S},
+    {title:"Talking Head 3", type:"Talking Head", url:D+"1SJpJPIzjd81b50FwXvH5KpcRmHZcMpJO"+S},
+    {title:"Talking Head 4", type:"Talking Head", url:D+"1feOE2WiauKFM_UBpRKIjCPryncgS4qwU"+S},
+    {title:"Talking Head 5", type:"Talking Head", url:D+"1-3djsWdX4tSdyc5hHRlIKLADUPvX3vIF"+S}]}
+];
+function $(id){return document.getElementById(id)}
+function card(w){
+ const m=w.url.match(/\/d\/([^\/]+)/);
+ const img=m?'<img src="https://drive.google.com/thumbnail?id='+m[1]+'&sz=w900" alt="" loading="lazy" onerror="this.remove()">':'';
+ return '<article class="work" role="button" tabindex="0" data-id="'+(m?m[1]:"")+'" data-url="'+w.url+'" aria-label="Play '+w.title+'"><div class="thumb">'+img+'<span class="play">▶</span></div><div class="info"><h4>'+w.title+'</h4><p>'+w.type+'</p></div></article>';
+}
+$("cats").innerHTML=CATS.map((c,i)=>'<div class="category"><div class="category-top"><h3>'+c.name+'</h3><span>0'+(i+1)+' / SELECTED WORK</span></div><div class="work-grid">'+card(c.featured)+'</div><button class="more-btn" data-i="'+i+'"><span>'+c.more+'</span><i>+</i></button></div>').join("");
+document.addEventListener("click",e=>{
+ const more=e.target.closest(".more-btn"),work=e.target.closest(".work"),close=e.target.closest("[data-close]");
+ if(more){const c=CATS[more.dataset.i];$("sheet-t").textContent=c.more;$("sheet-g").innerHTML=c.list.map(card).join("");$("sheet").classList.add("show");$("sheet").setAttribute("aria-hidden","false");return;}
+ if(work&&work.dataset.id){$("frame").src="https://drive.google.com/file/d/"+work.dataset.id+"/preview";$("mlink").href=work.dataset.url;$("player").classList.add("show");$("player").setAttribute("aria-hidden","false");return;}
+ if(close){closePanel(close.dataset.close);return;}
+ if(e.target.id==="sheet")closePanel("sheet");
+});
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"){closePanel("player");closePanel("sheet");}
+ if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("work")){e.preventDefault();e.target.click();}
+});
+function closePanel(id){$(id).classList.remove("show");$(id).setAttribute("aria-hidden","true");if(id==="player")setTimeout(()=>$("frame").src="",250);}
+$("dc").addEventListener("click",async()=>{try{await navigator.clipboard.writeText("rikzz.ae");$("dct").textContent="Copied to clipboard";}catch(e){$("dct").textContent="rikzz.ae";}});
+$("yr").textContent=new Date().getFullYear();
+const glow=$("glow");let gx=innerWidth/2,gy=innerHeight/2,tx=gx,ty=gy;
+if(matchMedia("(pointer:fine)").matches){
+ addEventListener("pointermove",e=>{tx=e.clientX;ty=e.clientY;});
+ (function move(){gx+=(tx-gx)*.1;gy+=(ty-gy)*.1;glow.style.transform="translate("+(gx-180)+"px,"+(gy-180)+"px)";requestAnimationFrame(move);})();
+}else glow.remove();
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target);}}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
