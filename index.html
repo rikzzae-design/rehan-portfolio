@@ -76,7 +76,7 @@ h2{font-size:clamp(30px,5vw,48px);line-height:1.08;letter-spacing:-.075em;margin
 .process-card h3{font-size:15px;letter-spacing:-.04em;margin:18px 0 7px}
 .process-card p{font-size:12px;line-height:1.7;color:var(--muted);margin:0}
 .deadline{max-width:700px;margin:24px auto 0;padding:17px 20px;border-radius:12px;background:#eaf1ff;color:#2455a6;font-size:13px;font-weight:700}
-.contact-card{max-width:650px;margin:0 auto;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:12px;text-align:left}
+.contact-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:16px;max-width:900px;margin:0 auto;text-align:left}.contact-panel,.project-form{border:1px solid var(--line);border-radius:18px;padding:28px;background:var(--paper)}.contact-panel{background:#edf3ff;border-color:#d9e5ff;display:flex;flex-direction:column;align-items:flex-start}.contact-overline{font:500 10px "DM Mono",monospace;letter-spacing:.14em;color:#4168a9;margin:0 0 20px}.contact-panel h3{font-size:clamp(25px,3vw,34px);line-height:1.12;letter-spacing:-.06em;margin:0}.contact-note{font-size:13px;line-height:1.8;color:#596b86;margin:18px 0 24px}.contact-email{font-size:14px;font-weight:800;color:#245bb5;text-decoration:none;border-bottom:1px solid #a8c2ef;padding-bottom:5px}.contact-socials{display:flex;gap:18px;flex-wrap:wrap;margin-top:auto;padding-top:32px}.contact-socials a,.contact-socials button{font:700 11px Manrope;color:#345a94;text-decoration:none;background:none;border:0;padding:0;cursor:pointer}.contact-socials button span{font:10px "DM Mono",monospace;color:#71809a;margin-left:4px}.project-form{display:flex;flex-direction:column;gap:8px}.project-form label{font-size:11px;font-weight:800;margin-top:5px}.project-form input,.project-form select,.project-form textarea{width:100%;border:1px solid var(--line);border-radius:9px;background:#fafaf8;color:var(--ink);padding:12px 13px;font:12px Manrope;outline:none}.project-form input:focus,.project-form select:focus,.project-form textarea:focus{border-color:#8eb3f4;box-shadow:0 0 0 3px rgba(52,120,246,.09)}.project-form textarea{resize:vertical;min-height:95px}.project-submit{display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding:14px 17px;border:0;border-radius:999px;background:var(--ink);color:#fff;font:800 12px Manrope;cursor:pointer}.form-hint{font-size:10px;color:var(--muted);margin:2px 0 0;text-align:center}
 .contact-row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 14px;text-decoration:none;border-bottom:1px solid var(--soft);transition:color .2s}
 .contact-row:last-child{border-bottom:0}
 .contact-row:hover{color:var(--accent)}
@@ -107,7 +107,7 @@ footer{padding:28px 0 38px;text-align:center;color:var(--muted);font:10px "DM Mo
  .work-grid{grid-template-columns:1fr;gap:12px}
  .process-grid{grid-template-columns:repeat(2,1fr)}
  .process-card{min-height:135px;padding:16px}
- .category-top h3{font-size:17px}
+ .category-top h3{font-size:17px}.contact-layout{grid-template-columns:1fr}.contact-panel,.project-form{padding:22px}
  .overlay{padding:64px 12px 72px;align-items:center}.player-frame{width:min(88vw,420px);height:auto;max-height:calc((100dvh - 160px)*.72);aspect-ratio:16/9;border-radius:12px}.player-frame iframe{display:block;width:100%;height:100%;min-height:0}.close{top:12px;right:12px}.open-drive{bottom:12px;right:12px;font-size:10px}
 }
 @media(max-width:420px){
@@ -168,12 +168,23 @@ footer{padding:28px 0 38px;text-align:center;color:var(--muted);font:10px "DM Mo
 </section>
 
 <section id="contact" class="reveal">
-<div class="section-head"><p class="kicker">HAVE A PROJECT?</p><h2>Let's make it happen.</h2><p class="section-intro">Tell me what you're working on. I'm open to discussing new editing projects.</p></div>
-<div class="contact-card">
-
-<a class="contact-row" href="mailto:rikzzae@gmail.com"><b>Email</b><small>rikzzae@gmail.com ↗</small></a>
-<a class="contact-row" href="https://instagram.com/rikzz.ae" target="_blank" rel="noopener"><b>Instagram</b><small>@rikzz.ae ↗</small></a>
-<button class="contact-row" id="dc" style="width:100%;background:none;border:0;cursor:pointer;text-align:left"><b>Discord</b><small id="dct">rikzz.ae · tap to copy</small></button>
+<div class="section-head"><p class="kicker">LET'S WORK TOGETHER</p><h2>Have a project in mind?</h2><p class="section-intro">Let's create something worth watching. Tell me a little about your project and I'll get back to you.</p></div>
+<div class="contact-layout">
+<div class="contact-panel">
+<p class="contact-overline">START A PROJECT</p>
+<h3>Good videos<br>start with a conversation.</h3>
+<p class="contact-note">Need an editor for gaming, talking-head or short-form content? Share your idea and let's figure out the next step.</p>
+<a class="contact-email" href="mailto:rikzzae@gmail.com">rikzzae@gmail.com ↗</a>
+<div class="contact-socials"><a href="https://instagram.com/rikzz.ae" target="_blank" rel="noopener">Instagram ↗</a><button id="dc" type="button">Discord <span id="dct">rikzz.ae · copy</span></button></div>
+</div>
+<form class="project-form" id="project-form">
+<label for="pname">Your name</label><input id="pname" name="name" placeholder="Name" required>
+<label for="ptype">What do you need?</label><select id="ptype" name="type" required><option value="" disabled selected>Select project type</option><option>Gaming video</option><option>Talking-head video</option><option>Short-form reels</option><option>Motion graphics</option><option>Other</option></select>
+<label for="pbudget">Approx. budget</label><select id="pbudget" name="budget"><option value="Not decided">Not decided</option><option>Under $50</option><option>$50–$100</option><option>$100–$250</option><option>$250+</option></select>
+<label for="pmessage">Tell me about your project</label><textarea id="pmessage" name="message" rows="4" placeholder="What are you looking to create?" required></textarea>
+<button class="project-submit" type="submit">Send project enquiry <span>↗</span></button>
+<p class="form-hint">Opens your email app with the enquiry ready to send.</p>
+</form>
 </div>
 </section>
 </main>
@@ -232,6 +243,7 @@ document.addEventListener("keydown",e=>{
 });
 function closePanel(id){$(id).classList.remove("show");$(id).setAttribute("aria-hidden","true");if(id==="player"){document.body.classList.remove("modal-open");setTimeout(()=>$("frame").src="",250);}}
 $("dc").addEventListener("click",async()=>{try{await navigator.clipboard.writeText("rikzz.ae");$("dct").textContent="Copied to clipboard";}catch(e){$("dct").textContent="rikzz.ae";}});
+$("project-form").addEventListener("submit",e=>{e.preventDefault();const f=new FormData(e.currentTarget);const subject=encodeURIComponent("Project enquiry from "+f.get("name"));const body=encodeURIComponent("Name: "+f.get("name")+"\nProject type: "+f.get("type")+"\nBudget: "+f.get("budget")+"\n\nProject details:\n"+f.get("message"));window.location.href="mailto:rikzzae@gmail.com?subject="+subject+"&body="+body;});
 $("yr").textContent=new Date().getFullYear();
 const glow=$("glow");let gx=innerWidth/2,gy=innerHeight/2,tx=gx,ty=gy;
 if(matchMedia("(pointer:fine)").matches){
