@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090b0e">
-<meta name="description" content="Gaming video editor for YouTube creators. Watch Rehan’s gaming edits, montages, highlights and motion graphics.">
+<meta name="description" content="Video editor for YouTubers and gaming creators. Long-form videos, Shorts and motion graphics. Free 30-second test edit.">
 <title>Rehan | Video Editor</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -237,6 +237,13 @@ footer{border-color:var(--line);color:#77818d;letter-spacing:.12em}
  .player-frame{width:min(94vw,960px,calc((100dvh - 140px)*16/9));max-height:calc(100dvh - 140px)}
 }
 @media(max-width:420px){.navlinks{gap:9px}.navlinks a{font-size:8px}.process-grid{grid-template-columns:1fr 1fr}}
+.proof{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:44px;width:100%;max-width:860px}
+.proof div{background:var(--paper);padding:16px 18px}
+.proof b{display:block;font-size:14px;color:var(--ink)}
+.proof span{font-size:12px;color:var(--muted)}
+.testbox{border:1px solid rgba(183,255,60,.28);background:linear-gradient(135deg,#142008,#11151b);border-radius:10px;padding:clamp(24px,4vw,44px)}
+.testbox h2{font-size:clamp(28px,4vw,44px);max-width:760px}
+@media(max-width:700px){.proof{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -245,31 +252,30 @@ footer{border-color:var(--line);color:#77818d;letter-spacing:.12em}
 <header>
 <nav>
 <a class="brand" href="#">REHAN<span style="color:var(--accent)">.</span></a>
-<div class="navlinks"><a href="#about">ABOUT</a><a href="#work">WORK</a><a href="#process">PROCESS</a><a href="#contact">CONTACT</a></div>
+<div class="navlinks"><a href="#about">SERVICES</a><a href="#work">WORK</a><a href="#process">PROCESS</a><a href="#contact">CONTACT</a></div>
 </nav>
 </header>
 <main>
 <section class="hero" style="border:0">
-<p class="eyebrow">GAMING VIDEO EDITOR · YOUTUBE CONTENT</p>
-<h1>Your Gaming Content,<br><span class="accent">Edited to Keep Them Watching.</span></h1>
-<p class="hero-copy">I help gaming creators turn raw gameplay into engaging YouTube videos, highlights and Shorts with sharp pacing, clean sound design and purposeful storytelling.</p>
-<div class="actions"><a class="button primary" href="#work">Explore my work ↗</a><a class="button secondary" href="#contact">Let's talk</a></div>
+<p class="eyebrow">VIDEO EDITOR · LONG-FORM + SHORTS</p>
+<h1>I edit videos<br><span class="accent">people actually finish watching.</span></h1>
+<p class="hero-copy">I'm Rehan, a video editor for YouTubers and gaming creators. I handle the full edit: cuts, pacing, sound, captions and motion graphics. You send the footage, I send back a video that's ready to upload.</p>
+<div class="actions"><a class="button primary" href="#work">Watch my work ↗</a><a class="button secondary" href="#test">Get a free test edit</a></div>
+<div class="proof"><div><b>Long-form + Shorts</b><span>Both formats, one editor</span></div><div><b>Free 30-sec test edit</b><span>See it on your footage</span></div><div><b>2 revisions included</b><span>Until you're happy</span></div><div><b>Scope + deadline agreed</b><span>Before I start</span></div></div>
 </section>
 
 <section id="about" class="reveal">
-<div class="section-head"><p class="kicker">WHAT I BRING TO YOUR CHANNEL</p><h2>Editing built around your content.</h2></div>
-<div class="about-wrap">
-<div class="about-text">
-<p>I work with creators who want their gaming content to feel <strong>clear, entertaining and worth watching</strong>. My focus is on making the footage flow, keeping the pacing tight and giving important moments the attention they deserve.</p>
-<p>From full-length gaming videos to <strong>Shorts, highlights and montages</strong>, I build each edit around the creator's style, audience and goal. I use pacing, sound design, motion graphics and storytelling where they actually improve the video.</p>
-<p>You get clear communication, progress updates and revisions based on the agreed brief. Every project starts with a clear scope and deadline.</p>
-</div>
-<div class="about-meta"><span class="pill">GAMING VIDEOS</span><span class="pill">YOUTUBE SHORTS</span><span class="pill">MONTAGES & HIGHLIGHTS</span><span class="pill">MOTION GRAPHICS</span></div>
+<div class="section-head"><p class="kicker">WHAT YOU GET</p><h2>Everything between raw footage and upload.</h2></div>
+<div class="process-grid">
+<div class="process-card"><span class="process-num">01</span><h3>Tight pacing</h3><p>Dead air cut, key moments given room, so viewers don't click away.</p></div>
+<div class="process-card"><span class="process-num">02</span><h3>Clean sound</h3><p>Balanced voice, game audio and music. Nothing too loud, nothing missing.</p></div>
+<div class="process-card"><span class="process-num">03</span><h3>Motion graphics + captions</h3><p>Titles, callouts and subtitles that match your channel's style.</p></div>
+<div class="process-card"><span class="process-num">04</span><h3>Clear delivery</h3><p>Deadline agreed upfront, progress updates, and 2 revisions included.</p></div>
 </div>
 </section>
 
 <section id="work" class="reveal">
-<div class="section-head"><p class="kicker">SELECTED GAMING WORK</p><h2>See the edits in action.</h2><p class="section-intro">Gaming videos come first. Explore the samples, then check out motion graphics and talking-head work below.</p></div>
+<div class="section-head"><p class="kicker">SELECTED WORK</p><h2>Watch the work.</h2><p class="section-intro">Long videos and Shorts, gaming first. Some are client edits and some are samples I made to show my style. Each one is labelled.</p></div>
 <div id="cats"></div>
 </section>
 
@@ -284,6 +290,11 @@ footer{border-color:var(--line);color:#77818d;letter-spacing:.12em}
 <p class="deadline">I respect your time and plan my work around the agreed deadline, aiming to deliver ahead of schedule whenever possible.</p>
 </section>
 
+
+<section id="test" class="reveal">
+<div class="testbox"><p class="kicker">TRY BEFORE YOU DECIDE</p><h2>Send me 1 clip. I'll edit a free 30-second sample.</h2><p class="section-intro">No payment, no commitment. If you like it, we continue. If not, you still keep the sample.</p><div class="actions" style="justify-content:flex-start"><a class="button primary" href="https://wa.me/916372186443?text=Hi%20Rehan%2C%20I%27d%20like%20the%20free%20test%20edit" target="_blank" rel="noopener">Get my free test edit ↗</a></div></div>
+</section>
+
 <section id="contact" class="reveal">
 <div class="section-head"><p class="kicker">LET'S WORK TOGETHER</p><h2>Have a project in mind?</h2><p class="section-intro">Let's create something worth watching. Tell me a little about your project and I'll get back to you.</p></div>
 <div class="contact-layout">
@@ -292,7 +303,7 @@ footer{border-color:var(--line);color:#77818d;letter-spacing:.12em}
 <h3>Good videos<br>start with a conversation.</h3>
 <p class="contact-note">Need an editor for gaming videos, Shorts, montages or highlights? Send the project details and let's discuss the scope, timeline and next step.</p>
 <a class="contact-email" href="mailto:rikzzae@gmail.com">rikzzae@gmail.com ↗</a>
-<div class="contact-socials"><a href="https://instagram.com/rikzz.ae" target="_blank" rel="noopener">Instagram ↗</a><button id="dc" type="button">Discord <span id="dct">rikzz.ae · copy</span></button></div>
+<div class="contact-socials"><a href="https://wa.me/916372186443" target="_blank" rel="noopener">WhatsApp ↗</a><a href="https://instagram.com/rikzz.ae" target="_blank" rel="noopener">Instagram ↗</a><button id="dc" type="button">Discord <span id="dct">rikzz.ae · copy</span></button></div>
 </div>
 <form class="project-form" id="project-form">
 <label for="pname">Your name</label><input id="pname" name="name" placeholder="Name" required>
@@ -310,7 +321,7 @@ footer{border-color:var(--line);color:#77818d;letter-spacing:.12em}
 
 <div class="overlay" id="player" aria-hidden="true">
 <button class="close" data-close="player" aria-label="Close video">×</button>
-<div class="player-frame"><iframe id="frame" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen loading="eager" title="Selected portfolio video"></iframe></div>
+<div class="player-frame"><iframe id="frame" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen loading="eager" referrerpolicy="strict-origin-when-cross-origin" title="Selected portfolio video"></iframe></div>
 <a class="open-drive" id="mlink" target="_blank" rel="noopener">Open in Google Drive ↗</a>
 </div>
 <div class="list-modal" id="sheet" aria-hidden="true">
@@ -323,10 +334,13 @@ var CATS = [
   {name:"Gaming Videos", more:"More Gaming Videos",
    featured:{title:"Gaming Edit 1", type:"Gaming Video", url:D+"1HkMDa3E_HAjW5ZY8QIvwJ4k1TLkghrSj"+S},
    list:[
-    {title:"Gaming Edit 2", type:"Gaming Video", url:D+"1biP3lAc3tR8iXOzep9edmk5AjDRLrzZQ"+S},
-    {title:"Gaming Edit 3", type:"Gaming Video", url:D+"1vlLQXPGEXxgBvt6Qwbr_8qMdCyi8cy-V"+S},
-    {title:"Gaming Edit 4", type:"Gaming Video", url:D+"1KJEK3PoXlL8Bz3BBK8QcKN9w0pPxYJwB"+S},
-    {title:"Gaming Edit 5", type:"Gaming Video", url:D+"1yAh9pj-d_kQ5GpkD36cPKUkGl7msDNLp"+S}]},
+    {title:"Gaming Edit 2", type:"Gaming Video · New", url:D+"1tfMJ71UEL4JvjxlWPXbsXaBG2wUUOuTt"+S},
+    {title:"Gaming Edit 3", type:"Gaming Video · Client work", url:D+"1KJEK3PoXlL8Bz3BBK8QcKN9w0pPxYJwB"+S},
+    {title:"Gaming Edit 4", type:"Gaming Video", url:D+"1gLwmXbI_sKzjWEUQ_Vj8LSXEG6ZKhMzi"+S},
+    {title:"Gaming Edit 5", type:"Gaming Video", url:D+"1oMmZhZrRV_FuLukd66fhY_N5q6bWUelE"+S},
+    {title:"Gaming Edit 6", type:"Gaming Video · Sample", url:D+"1vlLQXPGEXxgBvt6Qwbr_8qMdCyi8cy-V"+S},
+    {title:"Gaming Edit 7", type:"Gaming Video", url:D+"1biP3lAc3tR8iXOzep9edmk5AjDRLrzZQ"+S},
+    {title:"Gaming Edit 8", type:"Gaming Video", url:D+"1yAh9pj-d_kQ5GpkD36cPKUkGl7msDNLp"+S}]},
   {name:"Motion Graphics", more:"More Motion Graphics",
    featured:{title:"Anime Edit", type:"Motion Graphics", url:D+"14Bqalapc3lMG563-Q4h6qBbIwQXmEPpC"+S},
    list:[
@@ -350,15 +364,15 @@ $("cats").innerHTML=CATS.map((c,i)=>'<div class="category"><div class="category-
 document.addEventListener("click",e=>{
  const more=e.target.closest(".more-btn"),work=e.target.closest(".work"),close=e.target.closest("[data-close]");
  if(more){const c=CATS[more.dataset.i];$("sheet-t").textContent=c.more;$("sheet-g").innerHTML=c.list.slice(2).map(card).join("");$("sheet").classList.add("show");$("sheet").setAttribute("aria-hidden","false");return;}
- if(work&&work.dataset.id){document.body.classList.add("modal-open");$("frame").src="https://drive.google.com/file/d/"+work.dataset.id+"/preview";$("mlink").href=work.dataset.url;$("player").classList.add("show");$("player").setAttribute("aria-hidden","false");return;}
+ if(work&&work.dataset.id){document.body.classList.add("modal-open");$("frame").src="https://drive.google.com/file/d/"+encodeURIComponent(work.dataset.id)+"/preview";$("mlink").href=work.dataset.url;$("player").classList.add("show");$("player").setAttribute("aria-hidden","false");return;}
  if(close){closePanel(close.dataset.close);return;}
- if(e.target.id==="sheet")closePanel("sheet");
+ if(e.target.id==="sheet")closePanel("sheet");if(e.target.id==="player")closePanel("player");
 });
 document.addEventListener("keydown",e=>{
  if(e.key==="Escape"){closePanel("player");closePanel("sheet");}
  if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("work")){e.preventDefault();e.target.click();}
 });
-function closePanel(id){$(id).classList.remove("show");$(id).setAttribute("aria-hidden","true");if(id==="player"){document.body.classList.remove("modal-open");setTimeout(()=>$("frame").src="",250);}}
+function closePanel(id){$(id).classList.remove("show");$(id).setAttribute("aria-hidden","true");if(id==="player"){document.body.classList.remove("modal-open");setTimeout(()=>$("frame").src="about:blank",180);}}
 $("dc").addEventListener("click",async()=>{try{await navigator.clipboard.writeText("rikzz.ae");$("dct").textContent="Copied to clipboard";}catch(e){$("dct").textContent="rikzz.ae";}});
 $("project-form").addEventListener("submit",e=>{e.preventDefault();const f=new FormData(e.currentTarget);const subject=encodeURIComponent("Project enquiry from "+f.get("name"));const body=encodeURIComponent("Name: "+f.get("name")+"\nProject type: "+f.get("type")+"\nBudget: "+f.get("budget")+"\n\nProject details:\n"+f.get("message"));window.location.href="mailto:rikzzae@gmail.com?subject="+subject+"&body="+body;});
 $("yr").textContent=new Date().getFullYear();
