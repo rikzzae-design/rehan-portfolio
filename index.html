@@ -52,7 +52,7 @@ h2{font-size:clamp(26px,4vw,36px);letter-spacing:-.03em;line-height:1.15;margin-
 footer{text-align:center;color:var(--mut);font-size:13px;padding:30px 0}
 #modal{position:fixed;inset:0;background:rgba(10,10,12,.88);display:none;align-items:center;justify-content:center;z-index:9;padding:18px;flex-direction:column;gap:12px}
 #modal.on{display:flex}
-#modal video{width:min(960px,100%);aspect-ratio:16/9;border:0;border-radius:12px;background:#000}
+#modal iframe{width:min(960px,100%);aspect-ratio:16/9;border:0;border-radius:12px;background:#000}
 #modal a{color:#ccc;font-size:13px}
 #close{position:absolute;top:14px;right:20px;background:none;border:0;color:#fff;font-size:34px;cursor:pointer}
 @media(max-width:800px){.grid{grid-template-columns:1fr}.vals{grid-template-columns:1fr 1fr}}
@@ -88,7 +88,7 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:30px 0}
 </div></div></section>
 <footer>© <span id="yr"></span> Rehan</footer>
 </div>
-<div id="modal"><button id="close" aria-label="Close">×</button><video id="frame" controls autoplay muted playsinline></video><a id="alt" target="_blank" rel="noopener">Not loading? Open in Google Drive</a></div>
+<div id="modal"><button id="close" aria-label="Close">×</button><iframe id="frame" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen title="Selected portfolio video"></iframe><a id="alt" target="_blank" rel="noopener">Not loading? Open in Google Drive</a></div>
 <script>
 var G="Gaming Videos",M="Motion Graphics",T="Talking Head";
 var VIDEOS=[
@@ -111,25 +111,25 @@ var VIDEOS=[
 ];
 var CATS=[G,M,T],cur=G,limit=6;
 var $=function(i){return document.getElementById(i)};
-var obs=("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion:reduce)").matches)?new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{threshold:.35}):null;
+var obs=("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion:reduce)").matches)?new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(!v.src)v.src="https://drive.google.com/file/d/"+encodeURIComponent(v.dataset.id)+"/preview?autoplay=1&mute=1"}else if(v.src)v.src="about:blank"})},{threshold:.35}):null;
 function card(v){
-return '<article class="work" tabindex="0" data-id="'+v.id+'"><div class="th"><img loading="lazy" alt="" src="https://drive.google.com/thumbnail?id='+v.id+'&sz=w800" onerror="this.remove()"><video muted loop playsinline autoplay preload="none" data-id="'+v.id+'" aria-label="'+v.title+' muted preview"></video><span class="play">▶</span></div><div class="info"><b>'+v.title+'</b><small>'+v.tag+'</small></div></article>';
+return '<article class="work" tabindex="0" data-id="'+v.id+'"><div class="th"><img loading="lazy" alt="" src="https://drive.google.com/thumbnail?id='+v.id+'&sz=w800"><iframe class="preview" data-id="'+v.id+'" title="'+v.title+' muted autoplay preview" allow="autoplay; fullscreen" loading="lazy" tabindex="-1"></iframe><span class="play">▶</span></div><div class="info"><b>'+v.title+'</b><small>'+v.tag+'</small></div></article>';
 }
 function render(){
 $("tabs").innerHTML=CATS.map(function(c){return '<button class="tab'+(c===cur?' on':'')+'" data-c="'+c+'">'+c+'</button>'}).join("");
 var list=VIDEOS.filter(function(v){return v.cat===cur});
 $("grid").innerHTML=list.slice(0,limit).map(card).join("");
 $("more").style.display=list.length>limit?"block":"none";
-$("grid").querySelectorAll("video[data-id]").forEach(function(v){v.src="https://drive.google.com/uc?export=download&id="+encodeURIComponent(v.dataset.id);v.muted=true;if(obs)obs.observe(v);else v.play().catch(function(){})});
+$("grid").querySelectorAll("iframe.preview").forEach(function(v){if(obs)obs.observe(v);else v.src="https://drive.google.com/file/d/"+encodeURIComponent(v.dataset.id)+"/preview?autoplay=1&mute=1"});
 }
 document.addEventListener("click",function(e){
 var t=e.target.closest(".tab"),w=e.target.closest(".work");
 if(t){cur=t.dataset.c;limit=6;render();return}
-if(w){var v=$("frame");v.src="https://drive.google.com/uc?export=download&id="+encodeURIComponent(w.dataset.id);v.muted=true;v.load();v.play().catch(function(){});$("alt").href="https://drive.google.com/file/d/"+w.dataset.id+"/view";$("modal").className="on";document.body.style.overflow="hidden";return}
+if(w){var v=$("frame");v.src="https://drive.google.com/file/d/"+encodeURIComponent(w.dataset.id)+"/preview";$("alt").href="https://drive.google.com/file/d/"+w.dataset.id+"/view";$("modal").className="on";document.body.style.overflow="hidden";return}
 if(e.target.id==="modal"||e.target.id==="close")shut();
 });
 $("more").onclick=function(){limit+=6;render()};
-function shut(){var v=$("frame");v.pause();v.removeAttribute("src");v.load();$("modal").className="";document.body.style.overflow=""}
+function shut(){var v=$("frame");v.src="about:blank";$("modal").className="";document.body.style.overflow=""}
 document.addEventListener("keydown",function(e){if(e.key==="Escape")shut();if(e.key==="Enter"&&e.target.classList.contains("work"))e.target.click()});
 $("dc").onclick=function(){var b=this;try{navigator.clipboard.writeText("rikzz.ae").then(function(){b.textContent="Copied: rikzz.ae"})}catch(x){}};
 $("yr").textContent=new Date().getFullYear();render();
