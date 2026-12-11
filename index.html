@@ -364,7 +364,7 @@ var CATS = [
 ];
 function $(id){return document.getElementById(id)}
 function card(w){
- const m=w.url.match(/\\/d\\/([^\\/]+)/);
+ const m=w.url.match(/\/d\/([^\/]+)/);
  const img=m?'<img src="https://drive.google.com/thumbnail?id='+m[1]+'&sz=w900" alt="" loading="lazy" onerror="this.remove()">':'';
  const preview=m?'https://drive.google.com/file/d/'+m[1]+'/preview?autoplay=1&mute=1':'';
  const frame=preview?'<iframe class="preview-frame" data-preview="'+preview+'" title="'+w.title+' muted autoplay preview" allow="autoplay; fullscreen" loading="lazy" tabindex="-1"></iframe>':'';
