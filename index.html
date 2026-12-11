@@ -244,6 +244,14 @@ footer{border-color:var(--line);color:#77818d;letter-spacing:.12em}
 .testbox{border:1px solid rgba(183,255,60,.28);background:linear-gradient(135deg,#142008,#11151b);border-radius:10px;padding:clamp(24px,4vw,44px)}
 .testbox h2{font-size:clamp(28px,4vw,44px);max-width:760px}
 @media(max-width:700px){.proof{grid-template-columns:1fr 1fr}}
+
+/* Muted inline previews */
+.thumb iframe.preview-frame{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:1;pointer-events:none;background:#090d12}
+.thumb:after{z-index:2}
+.thumb .play{z-index:3}
+.work .thumb img{z-index:0}
+.work:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+@media(prefers-reduced-motion:reduce){.work:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -356,14 +364,36 @@ var CATS = [
 ];
 function $(id){return document.getElementById(id)}
 function card(w){
- const m=w.url.match(/\/d\/([^\/]+)/);
+ const m=w.url.match(/\\/d\\/([^\\/]+)/);
  const img=m?'<img src="https://drive.google.com/thumbnail?id='+m[1]+'&sz=w900" alt="" loading="lazy" onerror="this.remove()">':'';
- return '<article class="work" role="button" tabindex="0" data-id="'+(m?m[1]:"")+'" data-url="'+w.url+'" aria-label="Play '+w.title+'"><div class="thumb">'+img+'<span class="play">▶</span></div><div class="info"><h4>'+w.title+'</h4><p>'+w.type+'</p></div></article>';
+ const preview=m?'https://drive.google.com/file/d/'+m[1]+'/preview?autoplay=1&mute=1':'';
+ const frame=preview?'<iframe class="preview-frame" data-preview="'+preview+'" title="'+w.title+' muted autoplay preview" allow="autoplay; fullscreen" loading="lazy" tabindex="-1"></iframe>':'';
+ return '<article class="work" role="button" tabindex="0" data-id="'+(m?m[1]:"")+'" data-url="'+w.url+'" aria-label="Play '+w.title+'"><div class="thumb">'+img+frame+'<span class="play">▶</span></div><div class="info"><h4>'+w.title+'</h4><p>'+w.type+'</p></div></article>';
 }
+
+const previewObserver = ("IntersectionObserver" in window) ? new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  const frame=entry.target;
+  if(entry.isIntersecting){
+   if(!frame.src) frame.src=frame.dataset.preview;
+  }else if(frame.src){
+   frame.src="about:blank";
+  }
+ });
+},{rootMargin:"80px 0px",threshold:.25}) : null;
+function watchPreviews(root){
+ root.querySelectorAll("iframe.preview-frame").forEach(frame=>{
+  if(previewObserver) previewObserver.observe(frame);
+  else frame.src=frame.dataset.preview;
+ });
+}
+
 $("cats").innerHTML=CATS.map((c,i)=>'<div class="category"><div class="category-top"><h3>'+c.name+'</h3><span>0'+(i+1)+' / SELECTED WORK</span></div><div class="work-grid">'+card(c.featured)+c.list.slice(0,2).map(card).join("")+'<button class="more-btn" data-i="'+i+'"><span>'+c.more+'</span><i>+</i></button></div></div>').join("");
+watchPreviews($('cats'));
 document.addEventListener("click",e=>{
  const more=e.target.closest(".more-btn"),work=e.target.closest(".work"),close=e.target.closest("[data-close]");
- if(more){const c=CATS[more.dataset.i];$("sheet-t").textContent=c.more;$("sheet-g").innerHTML=c.list.slice(2).map(card).join("");$("sheet").classList.add("show");$("sheet").setAttribute("aria-hidden","false");return;}
+ if(more){const c=CATS[more.dataset.i];$("sheet-t").textContent=c.more;$("sheet-g").innerHTML=c.list.slice(2).map(card).join("");
+watchPreviews($("sheet-g"));$("sheet").classList.add("show");$("sheet").setAttribute("aria-hidden","false");return;}
  if(work&&work.dataset.id){document.body.classList.add("modal-open");$("frame").src="https://drive.google.com/file/d/"+encodeURIComponent(work.dataset.id)+"/preview";$("mlink").href=work.dataset.url;$("player").classList.add("show");$("player").setAttribute("aria-hidden","false");return;}
  if(close){closePanel(close.dataset.close);return;}
  if(e.target.id==="sheet")closePanel("sheet");if(e.target.id==="player")closePanel("player");
