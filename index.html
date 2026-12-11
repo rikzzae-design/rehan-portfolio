@@ -246,7 +246,7 @@ footer{border-color:var(--line);color:#77818d;letter-spacing:.12em}
 @media(max-width:700px){.proof{grid-template-columns:1fr 1fr}}
 
 /* Muted inline previews */
-.thumb iframe.preview-frame{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:1;pointer-events:none;background:#090d12}
+.thumb video.preview-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;pointer-events:none;background:#090d12}
 .thumb:after{z-index:2}
 .thumb .play{z-index:3}
 .work .thumb img{z-index:0}
@@ -329,7 +329,7 @@ footer{border-color:var(--line);color:#77818d;letter-spacing:.12em}
 
 <div class="overlay" id="player" aria-hidden="true">
 <button class="close" data-close="player" aria-label="Close video">×</button>
-<div class="player-frame"><iframe id="frame" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen loading="eager" referrerpolicy="strict-origin-when-cross-origin" title="Selected portfolio video"></iframe></div>
+<div class="player-frame"><video id="frame" controls autoplay muted playsinline style="width:100%;height:100%;object-fit:contain;background:#000" title="Selected portfolio video"></video></div>
 <a class="open-drive" id="mlink" target="_blank" rel="noopener">Open in Google Drive ↗</a>
 </div>
 <div class="list-modal" id="sheet" aria-hidden="true">
@@ -366,25 +366,26 @@ function $(id){return document.getElementById(id)}
 function card(w){
  const m=w.url.match(/\/d\/([^\/]+)/);
  const img=m?'<img src="https://drive.google.com/thumbnail?id='+m[1]+'&sz=w900" alt="" loading="lazy" onerror="this.remove()">':'';
- const preview=m?'https://drive.google.com/file/d/'+m[1]+'/preview?autoplay=1&mute=1':'';
- const frame=preview?'<iframe class="preview-frame" data-preview="'+preview+'" title="'+w.title+' muted autoplay preview" allow="autoplay; fullscreen" loading="lazy" tabindex="-1"></iframe>':'';
+ const preview=m?'https://drive.google.com/uc?export=download&id='+m[1]:'';
+ const frame=preview?'<video class="preview-video" data-preview="'+preview+'" muted autoplay loop playsinline preload="none" aria-label="'+w.title+' muted autoplay preview"></video>':'';
  return '<article class="work" role="button" tabindex="0" data-id="'+(m?m[1]:"")+'" data-url="'+w.url+'" aria-label="Play '+w.title+'"><div class="thumb">'+img+frame+'<span class="play">▶</span></div><div class="info"><h4>'+w.title+'</h4><p>'+w.type+'</p></div></article>';
 }
 
 const previewObserver = ("IntersectionObserver" in window) ? new IntersectionObserver(entries=>{
  entries.forEach(entry=>{
-  const frame=entry.target;
+  const video=entry.target;
   if(entry.isIntersecting){
-   if(!frame.src) frame.src=frame.dataset.preview;
-  }else if(frame.src){
-   frame.src="about:blank";
-  }
+   if(!video.src){video.src=video.dataset.preview;video.load();}
+   video.muted=true;
+   const playAttempt=video.play();
+   if(playAttempt && playAttempt.catch) playAttempt.catch(()=>{});
+  }else if(!video.paused){video.pause();}
  });
 },{rootMargin:"80px 0px",threshold:.25}) : null;
 function watchPreviews(root){
- root.querySelectorAll("iframe.preview-frame").forEach(frame=>{
-  if(previewObserver) previewObserver.observe(frame);
-  else frame.src=frame.dataset.preview;
+ root.querySelectorAll("video.preview-video").forEach(video=>{
+  if(previewObserver) previewObserver.observe(video);
+  else {video.src=video.dataset.preview;video.muted=true;video.play().catch(()=>{});}
  });
 }
 
@@ -394,7 +395,7 @@ document.addEventListener("click",e=>{
  const more=e.target.closest(".more-btn"),work=e.target.closest(".work"),close=e.target.closest("[data-close]");
  if(more){const c=CATS[more.dataset.i];$("sheet-t").textContent=c.more;$("sheet-g").innerHTML=c.list.slice(2).map(card).join("");
 watchPreviews($("sheet-g"));$("sheet").classList.add("show");$("sheet").setAttribute("aria-hidden","false");return;}
- if(work&&work.dataset.id){document.body.classList.add("modal-open");$("frame").src="https://drive.google.com/file/d/"+encodeURIComponent(work.dataset.id)+"/preview";$("mlink").href=work.dataset.url;$("player").classList.add("show");$("player").setAttribute("aria-hidden","false");return;}
+ if(work&&work.dataset.id){document.body.classList.add("modal-open");const v=$("frame");v.src="https://drive.google.com/uc?export=download&id="+encodeURIComponent(work.dataset.id);v.muted=true;v.load();v.play().catch(()=>{});$("mlink").href=work.dataset.url;$("player").classList.add("show");$("player").setAttribute("aria-hidden","false");return;}
  if(close){closePanel(close.dataset.close);return;}
  if(e.target.id==="sheet")closePanel("sheet");if(e.target.id==="player")closePanel("player");
 });
@@ -402,7 +403,7 @@ document.addEventListener("keydown",e=>{
  if(e.key==="Escape"){closePanel("player");closePanel("sheet");}
  if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("work")){e.preventDefault();e.target.click();}
 });
-function closePanel(id){$(id).classList.remove("show");$(id).setAttribute("aria-hidden","true");if(id==="player"){document.body.classList.remove("modal-open");setTimeout(()=>$("frame").src="about:blank",180);}}
+function closePanel(id){$(id).classList.remove("show");$(id).setAttribute("aria-hidden","true");if(id==="player"){document.body.classList.remove("modal-open");const v=$("frame");v.pause();v.removeAttribute("src");v.load();}}
 $("dc").addEventListener("click",async()=>{try{await navigator.clipboard.writeText("rikzz.ae");$("dct").textContent="Copied to clipboard";}catch(e){$("dct").textContent="rikzz.ae";}});
 $("project-form").addEventListener("submit",e=>{e.preventDefault();const f=new FormData(e.currentTarget);const subject=encodeURIComponent("Project enquiry from "+f.get("name"));const body=encodeURIComponent("Name: "+f.get("name")+"\nProject type: "+f.get("type")+"\nBudget: "+f.get("budget")+"\n\nProject details:\n"+f.get("message"));window.location.href="mailto:rikzzae@gmail.com?subject="+subject+"&body="+body;});
 $("yr").textContent=new Date().getFullYear();
