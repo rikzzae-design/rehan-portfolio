@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rehan | Video Editor</title>
 <meta name="description" content="Gaming video editor looking for long-term work with YouTubers. Long videos, Shorts and motion graphics. Free 1-minute test edit.">
 <link rel="preconnect" href="https://www.youtube.com">
@@ -79,6 +79,41 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:28px 0}
 .grid.v{gap:12px}
 @media(max-width:800px){.grid{grid-template-columns:1fr}.grid.v{grid-template-columns:repeat(3,1fr)}.two{grid-template-columns:1fr}}
 @media(max-width:520px){nav div a{margin-left:14px}.about{flex-direction:column;align-items:flex-start}.hero{padding-top:18px}}
+html,body{overflow-x:hidden}
+*{-webkit-tap-highlight-color:transparent}
+.th.open{height:100vh;height:100dvh}
+.snd{bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+.x{top:calc(16px + env(safe-area-inset-top,0px))}
+@media(max-width:800px){
+ .wrap{padding:0 18px}
+ nav{padding:16px 0}
+ .hero{padding:14px 0 18px}
+ .hero h1{font-size:clamp(30px,8.6vw,42px);line-height:1.1}
+ .hero p{font-size:16px;margin-top:14px}
+ .tags{font-size:12px;line-height:1.7}
+ .btns{margin-top:20px}
+ .btns .btn{flex:1 1 100%;min-height:50px;display:inline-flex;align-items:center;justify-content:center}
+ section{padding:34px 0}
+ #work{padding-top:14px!important}
+ h2{font-size:26px}
+ .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -18px 8px;padding:0 18px}
+ .tabs::-webkit-scrollbar{display:none}
+ .tab{flex:0 0 auto;min-height:42px}
+ .grid{gap:14px}
+ .work{border-radius:14px}
+ .sub{margin:26px 0 12px}
+ .grid.v{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -18px;padding:0 18px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .grid.v::-webkit-scrollbar{display:none}
+ .grid.v .work{flex:0 0 64%;scroll-snap-align:start}
+ .why li{font-size:16px}
+ .why b{font-size:17px}
+ .about{gap:16px}
+ .contact{padding:30px 16px;border-radius:18px}
+ .links{flex-direction:column;align-items:stretch}
+ .links .btn{width:100%;min-height:48px;display:inline-flex;align-items:center;justify-content:center}
+ .x{padding:8px 16px}
+ .snd{padding:13px 22px}
+}
 </style>
 </head>
 <body>
@@ -157,17 +192,22 @@ var cur=CATS[0],limit=6;
    Set to true to let YouTube play the preview itself when an mp4 is missing (shows YouTube title/logo briefly). */
 var YT_FALLBACK=true;
 function embed(id){return "https://www.youtube.com/embed/"+id+"?autoplay=1&mute=1&loop=1&playlist="+id+"&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1&fs=0&cc_load_policy=0&enablejsapi=1"}
+function nocc(f){try{var w=f.contentWindow;["captions","cc"].forEach(function(m){w.postMessage(JSON.stringify({event:"command",func:"unloadModule",args:[m]}),"*")});w.postMessage(JSON.stringify({event:"command",func:"setOption",args:["captions","track",{}]}),"*")}catch(x){}}
 function listen(f){try{f.contentWindow.postMessage(JSON.stringify({event:"listening",id:1,channel:"widget"}),"*")}catch(x){}}
+var Q=[],busy=false;
+function enqueue(th){Q.push(th);if(!busy)runQ()}
+function runQ(){var th=Q.shift();if(!th){busy=false;return}busy=true;mk(th);setTimeout(runQ,450)}
 function mk(th){
  if(th.querySelector("iframe"))return;
  var f=document.createElement("iframe");f.allow="autoplay";f.tabIndex=-1;f.title="";
- f.onload=function(){listen(f);setTimeout(function(){f.style.opacity=1},4200)};
+ f.onload=function(){listen(f);nocc(f);setTimeout(function(){nocc(f)},1200);setTimeout(function(){nocc(f);f.style.opacity=1},4200)};
  f.src=embed(th.dataset.y);th.insertBefore(f,th.querySelector(".hit"));
 }
-window.pvErr=function(v){var t=v.parentNode;v.remove();t.dataset.np="1";if(YT_FALLBACK&&t.dataset.vis==="1")mk(t)};
+window.pvErr=function(v){var t=v.parentNode;v.remove();t.dataset.np="1";if(YT_FALLBACK&&t.dataset.vis==="1")enqueue(t)};
 window.addEventListener("message",function(e){
  if(String(e.origin).indexOf("youtube.com")<0)return;
  var d;try{d=JSON.parse(e.data)}catch(x){return}
+ if(d&&d.event==="onStateChange"&&d.info===1&&e.source){["captions","cc"].forEach(function(m){e.source.postMessage(JSON.stringify({event:"command",func:"unloadModule",args:[m]}),"*")})}
  if(d&&d.event==="onStateChange"&&d.info===0&&e.source){
   e.source.postMessage(JSON.stringify({event:"command",func:"seekTo",args:[0,true]}),"*");
   e.source.postMessage(JSON.stringify({event:"command",func:"playVideo",args:[]}),"*")}
@@ -175,9 +215,9 @@ window.addEventListener("message",function(e){
 var obs=("IntersectionObserver" in window)?new IntersectionObserver(function(es){es.forEach(function(e){
  var th=e.target,f=th.querySelector("iframe"),v=th.querySelector("video");
  th.dataset.vis=e.isIntersecting?"1":"";
- if(e.isIntersecting){if(v){var p=v.play();if(p&&p.catch)p.catch(function(){})}else if(th.dataset.np&&YT_FALLBACK){mk(th)}}
- else{if(v)v.pause();if(f&&!th.classList.contains("open"))f.remove()}
-})},{rootMargin:"300px 0px",threshold:.01}):null;
+ if(e.isIntersecting){if(v){var p=v.play();if(p&&p.catch)p.catch(function(){})}else if(th.dataset.np&&YT_FALLBACK){if(f)cmd(th,"playVideo");else enqueue(th)}}
+ else{if(v)v.pause();if(f&&!th.classList.contains("open"))cmd(th,"pauseVideo")}
+})},{rootMargin:"300px 200px",threshold:.01}):null;
 function card(v){
  var thumb=v.y?"https://i.ytimg.com/vi/"+v.y+"/hqdefault.jpg":"https://drive.google.com/thumbnail?id="+v.d+"&sz=w800";
  var pv=v.y?'<video muted loop playsinline autoplay preload="auto" src="previews/'+v.y+'.mp4" onerror="pvErr(this)"></video>':"";
@@ -197,7 +237,7 @@ var openTh=null;
 function expand(th){
  var f=th.querySelector("iframe");
  if(!f){f=document.createElement("iframe");f.allow="autoplay";f.style.opacity=0;
-  f.onload=function(){listen(f);setTimeout(function(){f.style.opacity=1;var v=th.querySelector("video");if(v)v.pause()},4200)};
+  f.onload=function(){listen(f);nocc(f);setTimeout(function(){nocc(f)},1200);setTimeout(function(){nocc(f);f.style.opacity=1;var v=th.querySelector("video");if(v)v.pause()},4200)};
   f.src=embed(th.dataset.y);th.insertBefore(f,th.querySelector(".hit"))}
  th.classList.add("open");openTh=th;document.body.style.overflow="hidden";
  var x=document.createElement("button");x.className="x";x.textContent="✕";x.setAttribute("aria-label","Close");
