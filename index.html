@@ -129,24 +129,22 @@ var ORDER=["Gaming Videos","Motion Graphics","Talking Head"];
 var $=function(i){return document.getElementById(i)};
 var CATS=ORDER.filter(function(c){return VIDEOS.some(function(v){return v.cat===c})});
 var cur=CATS[0],limit=6;
-function embed(id){return "https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&mute=1&loop=1&playlist="+id+"&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1&fs=0&cc_load_policy=0"}
+function embed(id){return "https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&mute=1&loop=1&playlist="+id+"&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1&fs=0&cc_load_policy=0&enablejsapi=1"}
+function send(th,func,args){
+ var f=th.querySelector("iframe");
+ if(f&&f.contentWindow)f.contentWindow.postMessage(JSON.stringify({event:"command",func:func,args:args||[]}),"*");
+}
 var obs=("IntersectionObserver" in window)?new IntersectionObserver(function(es){es.forEach(function(e){
- var th=e.target,f=th.querySelector("iframe");
- if(e.isIntersecting&&!f&&th.dataset.y){
-  f=document.createElement("iframe");
-  f.allow="autoplay; encrypted-media";
-  f.loading="eager";
-  f.referrerPolicy="strict-origin-when-cross-origin";
-  f.tabIndex=-1;
-  f.title="Video preview";
-  f.onload=function(){f.style.opacity=1};
-  f.src=embed(th.dataset.y);
-  th.insertBefore(f,th.querySelector(".hit"));
- }else if(!e.isIntersecting&&f){f.remove()}
-})},{rootMargin:"250px 0px",threshold:.01}):null;
+ var th=e.target;
+ if(e.isIntersecting){
+  if(th.dataset.started==="1"){send(th,"seekTo",[0,true]);send(th,"playVideo")}
+  th.dataset.started="1";
+ }else{send(th,"pauseVideo")}
+})},{rootMargin:"0px",threshold:.25}):null;
 function card(v){
  var thumb=v.y?"https://i.ytimg.com/vi/"+v.y+"/hqdefault.jpg":"https://drive.google.com/thumbnail?id="+v.d+"&sz=w800";
- return '<div class="work"><div class="th" data-y="'+(v.y||"")+'" data-id="'+(v.y||v.d)+'" data-t="'+(v.y?"y":"d")+'" data-s="'+(v.s?1:0)+'"><img loading="lazy" alt="" src="'+thumb+'"><button class="hit" aria-label="Play video"></button></div></div>';
+ var frame=v.y?'<iframe src="'+embed(v.y)+'" title="Muted looping video preview" allow="autoplay; encrypted-media" loading="eager" tabindex="-1" referrerpolicy="strict-origin-when-cross-origin"></iframe>':"";
+ return '<div class="work"><div class="th" data-y="'+(v.y||"")+'" data-id="'+(v.y||v.d)+'" data-t="'+(v.y?"y":"d")+'" data-s="'+(v.s?1:0)+'"><img loading="eager" alt="" src="'+thumb+'">'+frame+'</div></div>';
 }
 function render(){
  $("tabs").innerHTML=CATS.length>1?CATS.map(function(c){return '<button class="tab'+(c===cur?' on':'')+'" data-c="'+c+'">'+c+'</button>'}).join(""):"";
@@ -155,13 +153,12 @@ function render(){
  if(tall.length)h+='<div class="sub">Shorts</div><div class="grid v">'+tall.map(card).join("")+'</div>';
  $("grid").innerHTML=h;
  $("more").style.display=wide.length>limit?"block":"none";
- if(obs)$("grid").querySelectorAll(".th").forEach(function(t){if(t.dataset.y)obs.observe(t)});
+ if(obs)$("grid").querySelectorAll(".th[data-y]").forEach(function(t){obs.observe(t)});
 }
 document.addEventListener("click",function(e){
  var t=e.target.closest(".tab");
  if(t){cur=t.dataset.c;limit=6;render()}
 });
-$("more").onclick=function(){limit+=6;render()};
 $("dc").onclick=function(){var b=this;try{navigator.clipboard.writeText("rikzz.ae").then(function(){b.textContent="Copied: rikzz.ae"})}catch(x){}};
 $("yr").textContent=new Date().getFullYear();
 render();
