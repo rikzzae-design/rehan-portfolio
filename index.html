@@ -141,13 +141,13 @@ var ORDER=["Gaming Videos","Motion Graphics","Talking Head"];
 var $=function(i){return document.getElementById(i)};
 var CATS=ORDER.filter(function(c){return VIDEOS.some(function(v){return v.cat===c})});
 var cur=CATS[0],limit=6;
-function embed(id){return "https://www.youtube.com/embed/"+id+"?autoplay=1&mute=1&loop=1&playlist="+id+"&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1&enablejsapi=1"}
+function embed(id){return "https://www.youtube.com/embed/"+id+"?autoplay=1&mute=1&loop=1&playlist="+id+"&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1&enablejsapi=1&fs=0"}
 var obs=("IntersectionObserver" in window)?new IntersectionObserver(function(es){es.forEach(function(e){
  var th=e.target,f=th.querySelector("iframe");
- if(e.isIntersecting&&!f){f=document.createElement("iframe");f.allow="autoplay";f.tabIndex=-1;f.title="";
+ if(e.isIntersecting&&!f){f=document.createElement("iframe");f.allow="autoplay; encrypted-media; picture-in-picture";f.loading="eager";f.referrerPolicy="strict-origin-when-cross-origin";f.tabIndex=-1;f.title="";
   f.onload=function(){setTimeout(function(){f.style.opacity=1},700)};f.src=embed(th.dataset.y);th.insertBefore(f,th.querySelector(".hit"))}
  else if(!e.isIntersecting&&f){f.remove()}
-})},{rootMargin:"300px 0px",threshold:.01}):null;
+})},{rootMargin:"1200px 0px",threshold:.01}):null;
 function card(v){
  var thumb=v.y?"https://i.ytimg.com/vi/"+v.y+"/hqdefault.jpg":"https://drive.google.com/thumbnail?id="+v.d+"&sz=w800";
  return '<div class="work"><div class="th" data-y="'+(v.y||"")+'" data-id="'+(v.y||v.d)+'" data-t="'+(v.y?"y":"d")+'" data-s="'+(v.s?1:0)+'"><img loading="eager" alt="" src="'+thumb+'" onerror="this.remove()"><span class="play">▶</span><button class="hit" aria-label="Play video"></button></div></div>';
@@ -164,7 +164,7 @@ function render(){
 function cmd(th,fn){var f=th.querySelector("iframe");if(f&&f.contentWindow)f.contentWindow.postMessage(JSON.stringify({event:"command",func:fn,args:[]}),"*")}
 var openTh=null;
 function expand(th){
- if(!th.querySelector("iframe")){var f=document.createElement("iframe");f.allow="autoplay";f.src=embed(th.dataset.y);f.style.opacity=1;th.insertBefore(f,th.querySelector(".hit"))}
+ if(!th.querySelector("iframe")){var f=document.createElement("iframe");f.allow="autoplay; encrypted-media; picture-in-picture";f.loading="eager";f.referrerPolicy="strict-origin-when-cross-origin";f.src=embed(th.dataset.y);f.style.opacity=1;th.insertBefore(f,th.querySelector(".hit"))}
  th.classList.add("open");openTh=th;document.body.style.overflow="hidden";
  var x=document.createElement("button");x.className="x";x.textContent="✕";x.setAttribute("aria-label","Close");
  var b=document.createElement("button");b.className="snd";b.textContent="🔊 Sound on";b.dataset.on="0";
