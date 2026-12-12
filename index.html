@@ -114,6 +114,24 @@ html,body{overflow-x:hidden}
  .x{padding:8px 16px}
  .snd{padding:13px 22px}
 }
+
+/* Hide YouTube's top title/branding overlay when the iframe fallback is visible.
+   YouTube does not provide a supported parameter to remove all player branding. */
+.th[data-t="y"]:has(iframe)::after{
+ content:"";
+ position:absolute;
+ z-index:5;
+ top:0;
+ left:0;
+ right:0;
+ height:68px;
+ background:linear-gradient(#000 0%,#000 72%,rgba(0,0,0,.96) 100%);
+ pointer-events:none;
+}
+.th.open[data-t="y"]:has(iframe)::after{
+ height:76px;
+}
+
 </style>
 </head>
 <body>
