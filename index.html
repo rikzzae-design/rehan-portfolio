@@ -34,7 +34,7 @@ h2{font-size:clamp(26px,4vw,36px);letter-spacing:-.03em;line-height:1.15;margin-
 .note{font-size:13px;color:var(--mut);margin-bottom:16px}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
 .grid.v{grid-template-columns:repeat(3,1fr)}
-.work{position:relative;aspect-ratio:16/9;border-radius:26px;overflow:hidden;background:#12141a;border:1px solid var(--line)}
+.work{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#12141a;border:1px solid var(--line)}
 .grid.v .work{aspect-ratio:9/16}
 .th{position:absolute;inset:0;background:linear-gradient(135deg,#232733,#12141a)}
 .th.open{position:fixed;inset:0;z-index:30;background:#000}
@@ -100,7 +100,7 @@ html,body{overflow-x:hidden}
  .tabs::-webkit-scrollbar{display:none}
  .tab{flex:0 0 auto;min-height:42px}
  .grid{gap:14px}
- .work{border-radius:22px}
+ .work{border-radius:14px}
  .sub{margin:26px 0 12px}
  .grid.v{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -18px;padding:0 18px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
  .grid.v::-webkit-scrollbar{display:none}
@@ -114,24 +114,6 @@ html,body{overflow-x:hidden}
  .x{padding:8px 16px}
  .snd{padding:13px 22px}
 }
-
-/* Hide YouTube's top title/branding overlay when the iframe fallback is visible.
-   YouTube does not provide a supported parameter to remove all player branding. */
-.th[data-t="y"]:has(iframe)::after{
- content:"";
- position:absolute;
- z-index:5;
- top:0;
- left:0;
- right:0;
- height:68px;
- background:linear-gradient(#000 0%,#000 72%,rgba(0,0,0,.96) 100%);
- pointer-events:none;
-}
-.th.open[data-t="y"]:has(iframe)::after{
- height:76px;
-}
-
 </style>
 </head>
 <body>
@@ -209,14 +191,10 @@ var cur=CATS[0],limit=6;
 /* Previews come ONLY from previews/VIDEO_ID.mp4 (clean, no YouTube buttons or logo).
    Set to true to let YouTube play the preview itself when an mp4 is missing (shows YouTube title/logo briefly). */
 var YT_FALLBACK=true;
-/* OPTION: no re-render. Upload your FULL videos to Cloudinary with the public ID = the YouTube video ID,
-   then put your Cloudinary cloud name here. The site will auto-cut an 8-second muted preview from each one. */
-var CLOUDINARY="";
 function embed(id){return "https://www.youtube.com/embed/"+id+"?autoplay=1&mute=1&loop=1&playlist="+id+"&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1&fs=0&cc_load_policy=0&enablejsapi=1"}
 function nocc(f){try{var w=f.contentWindow;["captions","cc"].forEach(function(m){w.postMessage(JSON.stringify({event:"command",func:"unloadModule",args:[m]}),"*")});w.postMessage(JSON.stringify({event:"command",func:"setOption",args:["captions","track",{}]}),"*")}catch(x){}}
-function send(f,fn,a){try{f.contentWindow.postMessage(JSON.stringify({event:"command",func:fn,args:a||[]}),"*")}catch(x){}}
 function pl(f){try{f.contentWindow.postMessage(JSON.stringify({event:"command",func:"playVideo",args:[]}),"*")}catch(x){}}
-function reveal(f){var th0=f.parentNode;if(th0.dataset.wm==="1"&&!th0.classList.contains("open"))return;if(f.style.opacity==="1"||f.dataset.rv)return;f.dataset.rv="1";nocc(f);setTimeout(function(){nocc(f);f.style.opacity=1;f.dataset.rv=""},3000)}
+function reveal(f){if(f.style.opacity==="1"||f.dataset.rv)return;f.dataset.rv="1";nocc(f);setTimeout(function(){nocc(f);f.style.opacity=1;f.dataset.rv=""},3000)}
 function hideAll(){document.querySelectorAll(".th iframe").forEach(function(f){f.style.opacity=0;try{f.contentWindow.postMessage(JSON.stringify({event:"command",func:"pauseVideo",args:[]}),"*")}catch(x){}})}
 function showAll(){document.querySelectorAll(".th iframe").forEach(function(f){var th=f.parentNode,r=th.getBoundingClientRect();if(th.classList.contains("open")||(r.bottom>0&&r.top<innerHeight)){pl(f);reveal(f)}})}
 function listen(f){try{f.contentWindow.postMessage(JSON.stringify({event:"listening",id:1,channel:"widget"}),"*")}catch(x){}}
@@ -225,17 +203,14 @@ function enqueue(th){Q.push(th);if(!busy)runQ()}
 function runQ(){var th=Q.shift();if(!th){busy=false;return}busy=true;mk(th);setTimeout(runQ,220)}
 function mk(th){
  if(th.querySelector("iframe"))return;
- var hidden=th.dataset.wm==="1";
- var f=document.createElement("iframe");f.allow="autoplay; encrypted-media";f.tabIndex=-1;f.title="";
- if(hidden)f.style.opacity=0;
- f.onload=function(){listen(f);nocc(f);[250,900,1800,2600].forEach(function(t){setTimeout(function(){pl(f)},t)});setTimeout(function(){nocc(f)},1200);setTimeout(function(){nocc(f);if(hidden)th.dataset.warm="1";else f.style.opacity=1},3200)};
+ var f=document.createElement("iframe");f.allow="autoplay";f.tabIndex=-1;f.title="";
+ f.onload=function(){listen(f);nocc(f);[250,900,1800,2600].forEach(function(t){setTimeout(function(){pl(f)},t)});setTimeout(function(){nocc(f)},1200);setTimeout(function(){nocc(f);f.style.opacity=1},3200)};
  f.src=embed(th.dataset.y);th.insertBefore(f,th.querySelector(".hit"));
 }
-window.pvErr=function(v){var t=v.parentNode;v.remove();t.dataset.np="1";t.dataset.wm="";var f=t.querySelector("iframe");if(f)reveal(f);else if(YT_FALLBACK&&t.dataset.vis==="1")enqueue(t)};
+window.pvErr=function(v){var t=v.parentNode;v.remove();t.dataset.np="1";if(YT_FALLBACK&&t.dataset.vis==="1")enqueue(t)};
 window.addEventListener("message",function(e){
  if(String(e.origin).indexOf("youtube.com")<0)return;
  var d;try{d=JSON.parse(e.data)}catch(x){return}
- if(d&&d.event==="infoDelivery"&&d.info&&typeof d.info.muted==="boolean"&&openTh){var of=openTh.querySelector("iframe"),ob=openTh.querySelector(".snd");if(of&&ob&&e.source===of.contentWindow&&ob.dataset.ready==="1"){ob.dataset.on=d.info.muted?"0":"1";ob.textContent=d.info.muted?"🔊 Sound on":"🔇 Mute"}}
  if(d&&d.event==="onStateChange"&&(d.info===-1||d.info===5)&&e.source){e.source.postMessage(JSON.stringify({event:"command",func:"playVideo",args:[]}),"*")}
  if(d&&d.event==="onStateChange"&&d.info===1&&e.source){["captions","cc"].forEach(function(m){e.source.postMessage(JSON.stringify({event:"command",func:"unloadModule",args:[m]}),"*")})}
  if(d&&d.event==="onStateChange"&&d.info===0&&e.source){
@@ -245,17 +220,12 @@ window.addEventListener("message",function(e){
 var obs=("IntersectionObserver" in window)?new IntersectionObserver(function(es){es.forEach(function(e){
  var th=e.target,f=th.querySelector("iframe"),v=th.querySelector("video");
  th.dataset.vis=e.isIntersecting?"1":"";
- if(e.isIntersecting){
-  if(v){var p=v.play();if(p&&p.catch)p.catch(function(){});
-   th.dataset.wm="1";
-   if(f)cmd(th,"playVideo");
-   else if(YT_FALLBACK)setTimeout(function(){if(th.dataset.vis==="1"&&th.dataset.wm==="1"&&!th.querySelector("iframe"))enqueue(th)},1200)}
-  else if(th.dataset.np&&YT_FALLBACK){if(f){cmd(th,"playVideo");reveal(f)}else enqueue(th)}
- }else{if(v)v.pause();if(f&&!th.classList.contains("open"))cmd(th,"pauseVideo")}
+ if(e.isIntersecting){if(v){var p=v.play();if(p&&p.catch)p.catch(function(){})}else if(th.dataset.np&&YT_FALLBACK){if(f){cmd(th,"playVideo");reveal(f)}else enqueue(th)}}
+ else{if(v)v.pause();if(f&&!th.classList.contains("open"))cmd(th,"pauseVideo")}
 })},{rootMargin:"300px 200px",threshold:.01}):null;
 function card(v){
  var thumb=v.y?"https://i.ytimg.com/vi/"+v.y+"/hqdefault.jpg":"https://drive.google.com/thumbnail?id="+v.d+"&sz=w800";
- var pv=v.y?'<video muted loop playsinline autoplay preload="auto" src="'+(CLOUDINARY?"https://res.cloudinary.com/"+CLOUDINARY+"/video/upload/so_0,du_8,w_720,q_auto,ac_none/"+v.y+".mp4":"previews/"+v.y+".mp4")+'" onerror="pvErr(this)"></video>':"";
+ var pv=v.y?'<video muted loop playsinline autoplay preload="auto" src="previews/'+v.y+'.mp4" onerror="pvErr(this)"></video>':"";
  return '<div class="work"><div class="th" data-y="'+(v.y||"")+'" data-id="'+(v.y||v.d)+'" data-t="'+(v.y?"y":"d")+'" data-s="'+(v.s?1:0)+'"><img loading="eager" alt="" src="'+thumb+'" onerror="this.remove()">'+pv+'<span class="play">▶</span><button class="hit" aria-label="Play video"></button></div></div>';
 }
 function render(){
@@ -269,37 +239,22 @@ function render(){
 }
 function cmd(th,fn){var f=th.querySelector("iframe");if(f&&f.contentWindow)f.contentWindow.postMessage(JSON.stringify({event:"command",func:fn,args:[]}),"*")}
 var openTh=null;
-function goLive(th){
- var f=th.querySelector("iframe"),v=th.querySelector("video");if(!f)return;
- nocc(f);send(f,"seekTo",[0,true]);send(f,"unMute");send(f,"setVolume",[100]);send(f,"playVideo");
- setTimeout(function(){
-  if(!th.classList.contains("open"))return;
-  f.style.opacity=1;if(v)v.pause();
-  var b=th.querySelector(".snd");if(b){b.dataset.ready="1";b.dataset.on="1";b.textContent="🔇 Mute"}
- },280);
-}
 function expand(th){
- var v=th.querySelector("video"),f=th.querySelector("iframe");
+ var f=th.querySelector("iframe");
+ if(!f){f=document.createElement("iframe");f.allow="autoplay";f.style.opacity=0;
+  f.onload=function(){listen(f);nocc(f);setTimeout(function(){nocc(f)},1200);setTimeout(function(){nocc(f);f.style.opacity=1;var v=th.querySelector("video");if(v)v.pause()},4200)};
+  f.src=embed(th.dataset.y);th.insertBefore(f,th.querySelector(".hit"))}
  th.classList.add("open");openTh=th;document.body.style.overflow="hidden";
  var x=document.createElement("button");x.className="x";x.textContent="✕";x.setAttribute("aria-label","Close");
- var b=document.createElement("button");b.className="snd";
+ var b=document.createElement("button");b.className="snd";b.textContent="🔊 Sound on";b.dataset.on="0";
  th.appendChild(x);th.appendChild(b);
- if(v){
-  th.dataset.wm="1";if(!f)mk(th);
-  b.textContent="Loading sound…";b.dataset.ready="0";b.dataset.on="0";
-  (function wait(){if(!th.classList.contains("open"))return;if(th.dataset.warm==="1")goLive(th);else setTimeout(wait,150)})();
- }else{
-  if(!f)mk(th);
-  b.textContent="🔊 Sound on";b.dataset.ready="1";b.dataset.on="0";
- }
 }
 function collapse(){
  if(!openTh)return;
  var th=openTh,v=th.querySelector("video"),f=th.querySelector("iframe");
  th.classList.remove("open");
  th.querySelectorAll(".x,.snd").forEach(function(n){n.remove()});
- if(f)send(f,"mute");
- if(v&&f&&th.dataset.wm==="1"){f.style.opacity=0;var p=v.play();if(p&&p.catch)p.catch(function(){})}
+ if(v&&f){f.remove();var p=v.play();if(p&&p.catch)p.catch(function(){})}else cmd(th,"mute");
  openTh=null;document.body.style.overflow="";
 }
 document.addEventListener("click",function(e){
@@ -307,7 +262,7 @@ document.addEventListener("click",function(e){
  if(t){cur=t.dataset.c;limit=6;render();return}
  if(e.target.closest(".x")){collapse();return}
  var sb=e.target.closest(".snd");
- if(sb){if(sb.dataset.ready!=="1")return;var on=sb.dataset.on==="1",ff=openTh&&openTh.querySelector("iframe");if(ff){if(on)send(ff,"mute");else{send(ff,"unMute");send(ff,"setVolume",[100]);send(ff,"playVideo")}}sb.dataset.on=on?"0":"1";sb.textContent=on?"🔊 Sound on":"🔇 Mute";return}
+ if(sb){var on=sb.dataset.on==="1";cmd(openTh,on?"mute":"unMute");if(!on){var f=openTh.querySelector("iframe");if(f&&f.contentWindow)f.contentWindow.postMessage(JSON.stringify({event:"command",func:"setVolume",args:[100]}),"*")}sb.dataset.on=on?"0":"1";sb.textContent=on?"🔊 Sound on":"🔇 Mute";return}
  if(h){var th=h.parentNode;
   if(th.dataset.t==="y"){expand(th);return}
   var id=th.dataset.id;
