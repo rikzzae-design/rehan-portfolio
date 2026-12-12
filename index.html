@@ -37,7 +37,7 @@ h2{font-size:clamp(26px,4vw,36px);letter-spacing:-.03em;line-height:1.15;margin-
 .work{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#12141a;border:1px solid var(--line)}
 .grid.v .work{aspect-ratio:9/16}
 .th{position:absolute;inset:0;background:linear-gradient(135deg,#232733,#12141a)}
-.th img,.th iframe,.th video{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.th img,.th iframe,.th video{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}.th video{background:#000}
 .th iframe{pointer-events:none;opacity:1;transition:opacity .35s;transform:none;z-index:2}
 .th img{z-index:1}
 
@@ -130,14 +130,10 @@ var ORDER=["Gaming Videos","Motion Graphics","Talking Head"];
 var $=function(i){return document.getElementById(i)};
 var CATS=ORDER.filter(function(c){return VIDEOS.some(function(v){return v.cat===c})});
 var cur=CATS[0],limit=6;
-function embed(id){return "https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&mute=1&loop=1&playlist="+id+"&controls=0&playsinline=1&rel=0&iv_load_policy=3&disablekb=1&fs=0&cc_load_policy=0&cc=0&enablejsapi=1&origin=https%3A%2F%2Frikzzae-design.github.io"}
+function embed(id){return "https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&mute=1&loop=1&playlist="+id+"&controls=0&playsinline=1&rel=0&iv_load_policy=3&disablekb=1&fs=0&cc_load_policy=0&cc=0&enablejsapi=1&origin="+encodeURIComponent(location.origin)}
 function send(th,func,args){
  var f=th.querySelector("iframe");
  if(f&&f.contentWindow)f.contentWindow.postMessage(JSON.stringify({event:"command",func:func,args:args||[]}),"*");
-}
-function disableCaptions(th){
- send(th,"unloadModule",["captions"]);
- send(th,"setOption",["captions","track",{}]);
 }
 function pausePreview(th){
  if(!th)return;
@@ -148,37 +144,37 @@ function pausePreview(th){
 var activePreview=null;
 var obs=("IntersectionObserver" in window)?new IntersectionObserver(function(es){es.forEach(function(e){
  var th=e.target,vid=th.querySelector("video");
+ th.dataset.inview=e.isIntersecting?"1":"0";
  if(e.isIntersecting){
   if(activePreview && activePreview!==th)pausePreview(activePreview);
   activePreview=th;
   if(th.dataset.t==="d"){
-   if(vid){var p=vid.play();if(p&&p.catch)p.catch(function(){});}
+   if(vid){
+    if(!vid.src){vid.src="https://drive.google.com/uc?export=download&id="+encodeURIComponent(th.dataset.id);vid.load();}
+    if(vid.readyState>=2){var p=vid.play();if(p&&p.catch)p.catch(function(){});}
+    else vid.onloadeddata=function(){if(th.dataset.inview==="1"){var p=vid.play();if(p&&p.catch)p.catch(function(){})}};
+   }
   }else if(th.dataset.started==="1"){
-   send(th,"mute");send(th,"playVideo");disableCaptions(th);
+   send(th,"playVideo");
   }else{
    var f=document.createElement("iframe");
-   f.src=embed(th.dataset.y);f.title="Muted video preview";f.allow="autoplay; encrypted-media";f.loading="eager";f.tabIndex=-1;f.referrerPolicy="strict-origin-when-cross-origin";
-   th.appendChild(f);th.dataset.started="1";
+   f.src=embed(th.dataset.y);
+   f.title="Muted video preview";
+   f.allow="autoplay; encrypted-media; picture-in-picture";
+   f.loading="eager";
+   f.tabIndex=-1;
+   f.referrerPolicy="strict-origin-when-cross-origin";
+   th.appendChild(f);
+   th.dataset.started="1";
   }
  }else{
   pausePreview(th);
   if(activePreview===th)activePreview=null;
  }
-})},{rootMargin:"160px 0px",threshold:.25}):null;
-window.addEventListener("message",function(e){
- if(!e.data)return;
- var data;try{data=typeof e.data==="string"?JSON.parse(e.data):e.data}catch(x){return}
- if(data.event!=="onReady")return;
- document.querySelectorAll(".th[data-t='y']").forEach(function(th){
-  var f=th.querySelector("iframe");
-  if(f&&f.contentWindow===e.source){
-   disableCaptions(th);send(th,"mute");send(th,"playVideo");
-  }
- });
-});
+})},{rootMargin:"180px 0px",threshold:.2}):null;
 function card(v){
  var thumb=v.y?"https://i.ytimg.com/vi/"+v.y+"/hqdefault.jpg":"https://drive.google.com/thumbnail?id="+v.d+"&sz=w800";
- var media=v.y?'<img loading="lazy" alt="" src="'+thumb+'">':'<video muted autoplay loop playsinline preload="metadata" disablepictureinpicture><source src="https://drive.google.com/uc?export=download&id='+v.d+'" type="video/mp4"></video>';
+ var media=v.y?'<img loading="lazy" alt="" src="'+thumb+'">':'<video muted loop playsinline preload="none" disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback" poster="'+thumb+'"></video>';
  return '<div class="work"><div class="th" data-y="'+(v.y||"")+'" data-id="'+(v.y||v.d)+'" data-t="'+(v.y?"y":"d")+'" data-s="'+(v.s?1:0)+'">'+media+'</div></div>';
 }
 function render(){
@@ -192,7 +188,8 @@ function render(){
 }
 document.addEventListener("click",function(e){
  var t=e.target.closest(".tab");
- if(t){cur=t.dataset.c;limit=6;render()}
+ if(t){cur=t.dataset.c;limit=6;render();return;}
+ if(e.target.closest("#more")){limit+=6;render();}
 });
 $("dc").onclick=function(){var b=this;try{navigator.clipboard.writeText("rikzz.ae").then(function(){b.textContent="Copied: rikzz.ae"})}catch(x){}};
 $("yr").textContent=new Date().getFullYear();
