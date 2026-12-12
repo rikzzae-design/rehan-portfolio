@@ -4,10 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rehan | Video Editor</title>
-<meta name="description" content="Video editor for YouTubers and gaming creators. Long-form videos, Shorts and motion graphics. Free 1-minute test edit.">
+<meta name="description" content="Gaming video editor looking for long-term work with YouTubers. Long videos, Shorts and motion graphics. Free 1-minute test edit.">
+<link rel="preconnect" href="https://www.youtube.com">
+<link rel="preconnect" href="https://i.ytimg.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fafaf8;--card:#fff;--ink:#16171a;--mut:#6b6f76;--line:#e6e6e1;--accent:#2f6bff}
+:root{--bg:#fafaf8;--card:#fff;--ink:#16171a;--mut:#6b6f76;--line:#e6e6e1;--green:#1fa85a}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
 body{background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
@@ -15,124 +17,185 @@ body{background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,sans-se
 nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
 nav b{font-size:18px;letter-spacing:-.03em}
 nav div a{color:var(--mut);text-decoration:none;font-size:14px;font-weight:600;margin-left:22px}
-nav div a:hover{color:var(--ink)}
-.hero{text-align:center;padding:56px 0 40px}
-h1{font-size:clamp(36px,6.5vw,64px);line-height:1.08;letter-spacing:-.04em;font-weight:800;max-width:780px;margin:0 auto}
-.hero p{color:var(--mut);font-size:18px;max-width:520px;margin:18px auto 0}
-.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.hero{text-align:center;padding:34px 0 26px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border:1px solid var(--line);background:var(--card);border-radius:999px;font-size:13px;font-weight:700;margin-bottom:18px}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(31,168,90,.18)}
+h1{font-size:clamp(34px,6vw,60px);line-height:1.08;letter-spacing:-.04em;font-weight:800;max-width:800px;margin:0 auto}
+.hero p{color:var(--mut);font-size:18px;max-width:560px;margin:16px auto 0}
+.tags{font-size:13px;color:var(--mut);margin-top:14px;font-weight:600}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px}
 .btn{display:inline-block;padding:14px 24px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--card);cursor:pointer;font-family:inherit}
 .btn.p{background:var(--ink);color:#fff;border-color:var(--ink)}
-.btn:hover{transform:translateY(-1px)}
-section{padding:56px 0}
-h2{font-size:clamp(26px,4vw,36px);letter-spacing:-.03em;line-height:1.15;margin-bottom:22px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+section{padding:44px 0}
+h2{font-size:clamp(26px,4vw,36px);letter-spacing:-.03em;line-height:1.15;margin-bottom:16px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
 .tab{padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--mut);font:700 14px Manrope;cursor:pointer}
 .tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.note{font-size:13px;color:var(--mut);margin-bottom:16px}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-.work{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;transition:.2s}
-.work:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(0,0,0,.08)}
-.th{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#232733,#12141a);overflow:hidden}
-.th img,.th video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.th video{z-index:1}
-.play{position:absolute;inset:0;margin:auto;width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.94);display:grid;place-items:center;font-size:14px;padding-left:3px;box-shadow:0 4px 18px rgba(0,0,0,.15);z-index:2;pointer-events:none}
-.info{padding:13px 15px}
-.info b{display:block;font-size:16px}
-.info small{color:var(--mut);font-size:12px}
+.grid.v{grid-template-columns:repeat(3,1fr)}
+.work{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#12141a;border:1px solid var(--line)}
+.grid.v .work{aspect-ratio:9/16}
+.th{position:absolute;inset:0;background:linear-gradient(135deg,#232733,#12141a)}
+.th.open{position:fixed;inset:0;z-index:30;background:#000}
+.th.open .hit{display:none}
+.th.open iframe{object-fit:contain}
+.x,.snd{position:absolute;z-index:6;border:0;cursor:pointer;font:700 15px Manrope;border-radius:999px;background:rgba(255,255,255,.95);color:#16171a;padding:11px 18px}
+.x{top:16px;right:16px;font-size:20px;padding:6px 15px}
+.snd{bottom:24px;left:50%;transform:translateX(-50%)}
+.th img,.th iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.th iframe{opacity:0;transition:opacity .5s}
+.sub{font-weight:800;font-size:18px;margin:34px 0 14px;letter-spacing:-.02em}
+.th[data-t="y"] .play{display:none}
+.play{position:absolute;right:14px;bottom:14px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;font-size:12px;padding-left:2px;z-index:2;pointer-events:none}
+.hit{position:absolute;inset:0;z-index:3;background:none;border:0;cursor:pointer}
 .more{display:block;margin:22px auto 0}
-.vals{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.vals div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
-.vals b{display:block;font-size:20px;letter-spacing:-.02em}
-.vals span{color:var(--mut);font-size:14px}
-.about{display:flex;gap:28px;align-items:center;max-width:720px}
-.photo{flex:0 0 130px;width:130px;height:130px;border-radius:50%;overflow:hidden;background:var(--line);display:grid;place-items:center;font:800 44px Manrope;color:var(--mut)}
+.about{display:flex;gap:26px;align-items:center;max-width:720px}
+.photo{flex:0 0 120px;width:120px;height:120px;border-radius:50%;overflow:hidden;background:var(--line);display:grid;place-items:center;font:800 40px Manrope;color:var(--mut)}
 .photo img{width:100%;height:100%;object-fit:cover}
 .about p{color:var(--mut);font-size:17px}
-.contact{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:44px 22px}
-.contact p{color:var(--mut);margin:-6px 0 22px}
-footer{text-align:center;color:var(--mut);font-size:13px;padding:30px 0}
-#modal{position:fixed;inset:0;background:rgba(10,10,12,.88);display:none;align-items:center;justify-content:center;z-index:9;padding:18px;flex-direction:column;gap:12px}
+.contact{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:40px 24px;text-align:center}
+.contact>p{color:var(--mut);max-width:540px;margin:-4px auto 22px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;text-align:left;margin-bottom:18px}
+.opt{border:1px solid var(--line);border-radius:16px;padding:22px;background:var(--bg)}
+.opt h3{font-size:19px;letter-spacing:-.02em}
+.opt p{color:var(--mut);font-size:15px;margin:4px 0 16px}
+.links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.links .btn{padding:10px 18px;font-size:14px}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:28px 0}
+#modal{position:fixed;inset:0;background:rgba(10,10,12,.9);display:none;align-items:center;justify-content:center;z-index:9;padding:18px;flex-direction:column;gap:12px}
 #modal.on{display:flex}
 #modal iframe{width:min(960px,100%);aspect-ratio:16/9;border:0;border-radius:12px;background:#000}
+#modal.v iframe{width:min(380px,100%);aspect-ratio:9/16;max-height:82vh}
 #modal a{color:#ccc;font-size:13px}
 #close{position:absolute;top:14px;right:20px;background:none;border:0;color:#fff;font-size:34px;cursor:pointer}
-@media(max-width:800px){.grid{grid-template-columns:1fr}.vals{grid-template-columns:1fr 1fr}}
-@media(max-width:520px){.grid{grid-template-columns:1fr}nav div a{margin-left:14px}.about{flex-direction:column;align-items:flex-start}.hero{padding-top:36px}}
+.grid.v{gap:12px}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.grid.v{grid-template-columns:repeat(3,1fr)}.two{grid-template-columns:1fr}}
+@media(max-width:520px){nav div a{margin-left:14px}.about{flex-direction:column;align-items:flex-start}.hero{padding-top:18px}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<nav><b>Rehan.</b><div><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></div></nav>
+<nav><b>Rehan.</b><div><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Hire me</a></div></nav>
+
 <header class="hero">
+<div class="pill"><i></i>Open for long-term work</div>
 <h1>Hi, I'm Rehan.<br>I edit gaming videos for YouTubers.</h1>
-<p>Long videos, Shorts and motion graphics. Send me one clip and I'll edit a free 1-minute sample.</p>
-<div class="btns"><a class="btn p" href="#work">View my work</a><a class="btn" href="#contact">Get a free 1-minute edit</a></div>
+<p>Looking for an editor who stays? I edit your long videos, Shorts and motion graphics every month, so you can focus on creating.</p>
+<div class="tags">Long videos · Shorts · Motion graphics · Captions · Sound design</div>
+<div class="btns"><a class="btn p" href="#work">See my work</a><a class="btn" href="#contact">Hire me as your editor</a></div>
 </header>
-<section id="work" style="padding-top:20px">
-<div class="tabs" id="tabs"></div><div class="grid" id="grid"></div>
+
+<section id="work" style="padding-top:26px">
+<div class="tabs" id="tabs"></div>
+<div class="note">A mix of client work and sample edits.</div>
+<div id="grid"></div>
 <button class="btn more" id="more" style="display:none">Show more</button>
 </section>
-<section><div class="vals">
-<div><b>2+ years</b><span>Editing experience</span></div><div><b>Long + Shorts</b><span>Both formats</span></div><div><b>2 revisions</b><span>Included in every project</span></div><div><b>Free test</b><span>1-minute sample on your footage</span></div>
-</div></section>
-<section id="about"><div class="about">
+
+<section id="about">
+<div class="about">
 <div class="photo"><img src="rehan.jpg" alt="Rehan" onerror="this.parentNode.innerHTML='R'"></div>
-<div><h2 style="margin-bottom:10px">Hi, I'm Rehan.</h2><p>I edit videos for YouTubers and gaming creators. I'm looking for creators who want a long-term editor. Monthly plans available.</p></div>
-</div></section>
-<section id="contact"><div class="contact">
-<h2>Send me 1 clip. Get a free 1-minute edit.</h2><p>No payment, no commitment.</p>
-<div class="btns" style="margin-top:0">
-<a class="btn p" href="https://wa.me/916372186443?text=Hi%20Rehan%2C%20I%27d%20like%20a%20free%20test%20edit" target="_blank" rel="noopener">WhatsApp</a>
-<a class="btn" href="mailto:rikzzae@gmail.com">Email</a>
-<a class="btn" href="https://instagram.com/rikzz.ae" target="_blank" rel="noopener">Instagram</a>
-<button class="btn" id="dc" type="button">Discord: rikzz.ae</button>
-</div></div></section>
+<div><h2 style="margin-bottom:8px">About me</h2><p>I started with anime edits and now edit gaming videos. I want to work with creators for the long run, as their regular editor.</p></div>
+</div>
+</section>
+
+<section id="contact">
+<div class="contact">
+<h2>Need an editor for the long run?</h2>
+<p>Tell me how many videos you upload and I'll send you a plan. Not sure yet? Try me first with a free sample.</p>
+<div class="two">
+<div class="opt"><h3>Monthly editor</h3><p>I edit your videos regularly. Long-term, every week or month.</p><a class="btn p" href="https://wa.me/916372186443?text=Hi%20Rehan%2C%20I%20need%20a%20long-term%20editor" target="_blank" rel="noopener">Talk on WhatsApp</a></div>
+<div class="opt"><h3>Try me first</h3><p>Send 1 clip. I'll edit a free 1-minute sample.</p><a class="btn" href="https://wa.me/916372186443?text=Hi%20Rehan%2C%20I%27d%20like%20the%20free%201-minute%20test%20edit" target="_blank" rel="noopener">Get free sample</a></div>
+</div>
+<div class="links"><a class="btn" href="mailto:rikzzae@gmail.com">rikzzae@gmail.com</a><a class="btn" href="https://instagram.com/rikzz.ae" target="_blank" rel="noopener">Instagram</a><button class="btn" id="dc" type="button">Discord: rikzz.ae</button></div>
+</div>
+</section>
 <footer>© <span id="yr"></span> Rehan</footer>
 </div>
-<div id="modal"><button id="close" aria-label="Close">×</button><iframe id="frame" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen title="Selected portfolio video"></iframe><a id="alt" target="_blank" rel="noopener">Not loading? Open in Google Drive</a></div>
+
+<div id="modal"><button id="close" aria-label="Close">×</button><iframe id="frame" allow="autoplay; fullscreen; encrypted-media" allowfullscreen title="Video"></iframe><a id="alt" target="_blank" rel="noopener">Not loading? Open in a new tab</a></div>
+
 <script>
-var G="Gaming Videos",M="Motion Graphics",T="Talking Head";
+/* HOW TO ADD A VIDEO
+   YouTube (autoplays):  {y:"YOUTUBE_ID", cat:"Gaming Videos"}   vertical Short: add  s:1
+   Google Drive (plays on click, no autoplay):  {d:"DRIVE_ID", cat:"Motion Graphics"}
+   YOUTUBE_ID = the part after v= or after /shorts/ in the link. The first video in a tab is shown first. */
 var VIDEOS=[
-{id:"1HkMDa3E_HAjW5ZY8QIvwJ4k1TLkghrSj",title:"Gaming Edit 1",cat:G,tag:"Gaming video"},
-{id:"1tfMJ71UEL4JvjxlWPXbsXaBG2wUUOuTt",title:"Gaming Edit 2",cat:G,tag:"Gaming video"},
-{id:"1KJEK3PoXlL8Bz3BBK8QcKN9w0pPxYJwB",title:"Gaming Edit 3",cat:G,tag:"Client work"},
-{id:"1gLwmXbI_sKzjWEUQ_Vj8LSXEG6ZKhMzi",title:"Gaming Edit 4",cat:G,tag:"Gaming video"},
-{id:"1oMmZhZrRV_FuLukd66fhY_N5q6bWUelE",title:"Gaming Edit 5",cat:G,tag:"Gaming video"},
-{id:"1vlLQXPGEXxgBvt6Qwbr_8qMdCyi8cy-V",title:"Gaming Edit 6",cat:G,tag:"Sample"},
-{id:"1biP3lAc3tR8iXOzep9edmk5AjDRLrzZQ",title:"Gaming Edit 7",cat:G,tag:"Gaming video"},
-{id:"1yAh9pj-d_kQ5GpkD36cPKUkGl7msDNLp",title:"Gaming Edit 8",cat:G,tag:"Gaming video"},
-{id:"14Bqalapc3lMG563-Q4h6qBbIwQXmEPpC",title:"Anime Edit",cat:M,tag:"Motion graphics"},
-{id:"1VaY3MYcKD92z4TM443QkHv_Z24_wGHvr",title:"Motion Graphics 2",cat:M,tag:"Motion graphics"},
-{id:"1At2FmN_SakKPJVJOiNeaDlVqV36jIrPW",title:"Motion Graphics 3",cat:M,tag:"Motion graphics"},
-{id:"1rbeidVC5_Q93Mcl5lR0i9iQ7fFMNxKAY",title:"Talking Head 1",cat:T,tag:"Talking head"},
-{id:"1aypvGxQ7cr20zt6bXpatHLUZok5O7-WL",title:"Talking Head 2",cat:T,tag:"Talking head"},
-{id:"1SJpJPIzjd81b50FwXvH5KpcRmHZcMpJO",title:"Talking Head 3",cat:T,tag:"Talking head"},
-{id:"1feOE2WiauKFM_UBpRKIjCPryncgS4qwU",title:"Talking Head 4",cat:T,tag:"Talking head"},
-{id:"1-3djsWdX4tSdyc5hHRlIKLADUPvX3vIF",title:"Talking Head 5",cat:T,tag:"Talking head"}
+{y:"wEokxh7aP3U",cat:"Gaming Videos"},
+{y:"T0JFL3bt5-g",cat:"Gaming Videos"},
+{y:"HhL7Pf-8jv8",cat:"Gaming Videos"},
+{y:"SEdve1IhXlA",cat:"Gaming Videos",s:1},
+{y:"BVpMKHm-_x8",cat:"Gaming Videos",s:1},
+{y:"-dda7kyjFg0",cat:"Gaming Videos",s:1},
+{d:"14Bqalapc3lMG563-Q4h6qBbIwQXmEPpC",cat:"Motion Graphics"},
+{d:"1VaY3MYcKD92z4TM443QkHv_Z24_wGHvr",cat:"Motion Graphics"},
+{d:"1At2FmN_SakKPJVJOiNeaDlVqV36jIrPW",cat:"Motion Graphics"},
+{d:"1rbeidVC5_Q93Mcl5lR0i9iQ7fFMNxKAY",cat:"Talking Head"},
+{d:"1aypvGxQ7cr20zt6bXpatHLUZok5O7-WL",cat:"Talking Head"},
+{d:"1SJpJPIzjd81b50FwXvH5KpcRmHZcMpJO",cat:"Talking Head"},
+{d:"1feOE2WiauKFM_UBpRKIjCPryncgS4qwU",cat:"Talking Head"},
+{d:"1-3djsWdX4tSdyc5hHRlIKLADUPvX3vIF",cat:"Talking Head"}
 ];
-var CATS=[G,M,T],cur=G,limit=6;
+var ORDER=["Gaming Videos","Motion Graphics","Talking Head"];
 var $=function(i){return document.getElementById(i)};
-var obs=("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion:reduce)").matches)?new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(!v.src)v.src="https://drive.google.com/file/d/"+encodeURIComponent(v.dataset.id)+"/preview?autoplay=1&mute=1"}else if(v.src)v.src="about:blank"})},{threshold:.35}):null;
+var CATS=ORDER.filter(function(c){return VIDEOS.some(function(v){return v.cat===c})});
+var cur=CATS[0],limit=6;
+function embed(id){return "https://www.youtube.com/embed/"+id+"?autoplay=1&mute=1&loop=1&playlist="+id+"&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1&enablejsapi=1"}
+var obs=("IntersectionObserver" in window)?new IntersectionObserver(function(es){es.forEach(function(e){
+ var th=e.target,f=th.querySelector("iframe");
+ if(e.isIntersecting&&!f){f=document.createElement("iframe");f.allow="autoplay";f.tabIndex=-1;f.title="";
+  f.onload=function(){setTimeout(function(){f.style.opacity=1},700)};f.src=embed(th.dataset.y);th.insertBefore(f,th.querySelector(".hit"))}
+ else if(!e.isIntersecting&&f){f.remove()}
+})},{rootMargin:"300px 0px",threshold:.01}):null;
 function card(v){
-return '<article class="work" tabindex="0" data-id="'+v.id+'"><div class="th"><img loading="lazy" alt="" src="https://drive.google.com/thumbnail?id='+v.id+'&sz=w800"><iframe class="preview" data-id="'+v.id+'" title="'+v.title+' muted autoplay preview" allow="autoplay; fullscreen" loading="lazy" tabindex="-1"></iframe><span class="play">▶</span></div><div class="info"><b>'+v.title+'</b><small>'+v.tag+'</small></div></article>';
+ var thumb=v.y?"https://i.ytimg.com/vi/"+v.y+"/hqdefault.jpg":"https://drive.google.com/thumbnail?id="+v.d+"&sz=w800";
+ return '<div class="work"><div class="th" data-y="'+(v.y||"")+'" data-id="'+(v.y||v.d)+'" data-t="'+(v.y?"y":"d")+'" data-s="'+(v.s?1:0)+'"><img loading="eager" alt="" src="'+thumb+'" onerror="this.remove()"><span class="play">▶</span><button class="hit" aria-label="Play video"></button></div></div>';
 }
 function render(){
-$("tabs").innerHTML=CATS.map(function(c){return '<button class="tab'+(c===cur?' on':'')+'" data-c="'+c+'">'+c+'</button>'}).join("");
-var list=VIDEOS.filter(function(v){return v.cat===cur});
-$("grid").innerHTML=list.slice(0,limit).map(card).join("");
-$("more").style.display=list.length>limit?"block":"none";
-$("grid").querySelectorAll("iframe.preview").forEach(function(v){if(obs)obs.observe(v);else v.src="https://drive.google.com/file/d/"+encodeURIComponent(v.dataset.id)+"/preview?autoplay=1&mute=1"});
+ $("tabs").innerHTML=CATS.length>1?CATS.map(function(c){return '<button class="tab'+(c===cur?' on':'')+'" data-c="'+c+'">'+c+'</button>'}).join(""):"";
+ var all=VIDEOS.filter(function(v){return v.cat===cur}),wide=all.filter(function(v){return !v.s}),tall=all.filter(function(v){return v.s});
+ var h=wide.length?'<div class="grid">'+wide.slice(0,limit).map(card).join("")+'</div>':"";
+ if(tall.length)h+='<div class="sub">Shorts</div><div class="grid v">'+tall.map(card).join("")+'</div>';
+ $("grid").innerHTML=h;
+ $("more").style.display=wide.length>limit?"block":"none";
+ if(obs)$("grid").querySelectorAll(".th").forEach(function(t){if(t.dataset.y)obs.observe(t)});
+}
+function cmd(th,fn){var f=th.querySelector("iframe");if(f&&f.contentWindow)f.contentWindow.postMessage(JSON.stringify({event:"command",func:fn,args:[]}),"*")}
+var openTh=null;
+function expand(th){
+ if(!th.querySelector("iframe")){var f=document.createElement("iframe");f.allow="autoplay";f.src=embed(th.dataset.y);f.style.opacity=1;th.insertBefore(f,th.querySelector(".hit"))}
+ th.classList.add("open");openTh=th;document.body.style.overflow="hidden";
+ var x=document.createElement("button");x.className="x";x.textContent="✕";x.setAttribute("aria-label","Close");
+ var b=document.createElement("button");b.className="snd";b.textContent="🔊 Sound on";b.dataset.on="0";
+ th.appendChild(x);th.appendChild(b);
+}
+function collapse(){
+ if(!openTh)return;
+ openTh.classList.remove("open");cmd(openTh,"mute");
+ openTh.querySelectorAll(".x,.snd").forEach(function(n){n.remove()});
+ openTh=null;document.body.style.overflow="";
 }
 document.addEventListener("click",function(e){
-var t=e.target.closest(".tab"),w=e.target.closest(".work");
-if(t){cur=t.dataset.c;limit=6;render();return}
-if(w){var v=$("frame");v.src="https://drive.google.com/file/d/"+encodeURIComponent(w.dataset.id)+"/preview";$("alt").href="https://drive.google.com/file/d/"+w.dataset.id+"/view";$("modal").className="on";document.body.style.overflow="hidden";return}
-if(e.target.id==="modal"||e.target.id==="close")shut();
+ var t=e.target.closest(".tab"),h=e.target.closest(".hit");
+ if(t){cur=t.dataset.c;limit=6;render();return}
+ if(e.target.closest(".x")){collapse();return}
+ var sb=e.target.closest(".snd");
+ if(sb){var on=sb.dataset.on==="1";cmd(openTh,on?"mute":"unMute");if(!on)cmd(openTh,"setVolume");sb.dataset.on=on?"0":"1";sb.textContent=on?"🔊 Sound on":"🔇 Mute";return}
+ if(h){var th=h.parentNode;
+  if(th.dataset.t==="y"){expand(th);return}
+  var id=th.dataset.id;
+  $("frame").src="https://drive.google.com/file/d/"+id+"/preview";
+  $("alt").href="https://drive.google.com/file/d/"+id+"/view";
+  $("modal").className="on"+(th.dataset.s==="1"?" v":"");document.body.style.overflow="hidden";return}
+ if(e.target.id==="modal"||e.target.id==="close")shut();
 });
 $("more").onclick=function(){limit+=6;render()};
-function shut(){var v=$("frame");v.src="about:blank";$("modal").className="";document.body.style.overflow=""}
-document.addEventListener("keydown",function(e){if(e.key==="Escape")shut();if(e.key==="Enter"&&e.target.classList.contains("work"))e.target.click()});
+function shut(){$("modal").className="";$("frame").src="";if(!openTh)document.body.style.overflow=""}
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){collapse();shut()}});
 $("dc").onclick=function(){var b=this;try{navigator.clipboard.writeText("rikzz.ae").then(function(){b.textContent="Copied: rikzz.ae"})}catch(x){}};
-$("yr").textContent=new Date().getFullYear();render();
+$("yr").textContent=new Date().getFullYear();
+render();
 </script>
 </body>
 </html>
