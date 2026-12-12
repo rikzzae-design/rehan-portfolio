@@ -37,10 +37,8 @@ h2{font-size:clamp(26px,4vw,36px);letter-spacing:-.03em;line-height:1.15;margin-
 .work{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#12141a;border:1px solid var(--line)}
 .grid.v .work{aspect-ratio:9/16}
 .th{position:absolute;inset:0;background:linear-gradient(135deg,#232733,#12141a)}
-.th img,.th video{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
-.th img{z-index:0}
-.th video{z-index:1}
-.th video[hidden]{display:none}
+.th img,.th iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.th iframe{pointer-events:none;opacity:0;transition:opacity .35s}
 
 .sub{font-weight:800;font-size:18px;margin:34px 0 14px;letter-spacing:-.02em}
 .play,.hit{display:none}
@@ -131,11 +129,24 @@ var ORDER=["Gaming Videos","Motion Graphics","Talking Head"];
 var $=function(i){return document.getElementById(i)};
 var CATS=ORDER.filter(function(c){return VIDEOS.some(function(v){return v.cat===c})});
 var cur=CATS[0],limit=6;
+function embed(id){return "https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&mute=1&loop=1&playlist="+id+"&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1&fs=0&cc_load_policy=0"}
+var obs=("IntersectionObserver" in window)?new IntersectionObserver(function(es){es.forEach(function(e){
+ var th=e.target,f=th.querySelector("iframe");
+ if(e.isIntersecting&&!f&&th.dataset.y){
+  f=document.createElement("iframe");
+  f.allow="autoplay; encrypted-media";
+  f.loading="eager";
+  f.referrerPolicy="strict-origin-when-cross-origin";
+  f.tabIndex=-1;
+  f.title="Video preview";
+  f.onload=function(){f.style.opacity=1};
+  f.src=embed(th.dataset.y);
+  th.insertBefore(f,th.querySelector(".hit"));
+ }else if(!e.isIntersecting&&f){f.remove()}
+})},{rootMargin:"250px 0px",threshold:.01}):null;
 function card(v){
  var thumb=v.y?"https://i.ytimg.com/vi/"+v.y+"/hqdefault.jpg":"https://drive.google.com/thumbnail?id="+v.d+"&sz=w800";
- var id=v.y||v.d;
- var pv='<video muted loop playsinline autoplay preload="metadata" src="previews/'+id+'.mp4" onloadeddata="this.previousElementSibling.style.display=\'none\'" onerror="this.remove()"></video>';
- return '<div class="work"><div class="th" data-y="'+(v.y||"")+'" data-id="'+id+'" data-t="'+(v.y?"y":"d")+'" data-s="'+(v.s?1:0)+'"><img loading="lazy" alt="" src="'+thumb+'">'+pv+'</div></div>';
+ return '<div class="work"><div class="th" data-y="'+(v.y||"")+'" data-id="'+(v.y||v.d)+'" data-t="'+(v.y?"y":"d")+'" data-s="'+(v.s?1:0)+'"><img loading="lazy" alt="" src="'+thumb+'"><button class="hit" aria-label="Play video"></button></div></div>';
 }
 function render(){
  $("tabs").innerHTML=CATS.length>1?CATS.map(function(c){return '<button class="tab'+(c===cur?' on':'')+'" data-c="'+c+'">'+c+'</button>'}).join(""):"";
@@ -144,11 +155,7 @@ function render(){
  if(tall.length)h+='<div class="sub">Shorts</div><div class="grid v">'+tall.map(card).join("")+'</div>';
  $("grid").innerHTML=h;
  $("more").style.display=wide.length>limit?"block":"none";
- var videos=$("grid").querySelectorAll("video");
- if("IntersectionObserver" in window){
-  var observer=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){var p=e.target.play();if(p&&p.catch)p.catch(function(){})}else{e.target.pause()}})},{rootMargin:"200px"});
-  videos.forEach(function(v){observer.observe(v)});
- }else{videos.forEach(function(v){var p=v.play();if(p&&p.catch)p.catch(function(){})})}
+ if(obs)$("grid").querySelectorAll(".th").forEach(function(t){if(t.dataset.y)obs.observe(t)});
 }
 document.addEventListener("click",function(e){
  var t=e.target.closest(".tab");
