@@ -38,7 +38,8 @@ h2{font-size:clamp(26px,4vw,36px);letter-spacing:-.03em;line-height:1.15;margin-
 .grid.v .work{aspect-ratio:9/16}
 .th{position:absolute;inset:0;background:linear-gradient(135deg,#232733,#12141a)}
 .th img,.th iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
-.th iframe{pointer-events:none;opacity:0;transition:opacity .35s;transform:scale(1.24)}
+.th iframe{pointer-events:none;opacity:1;transition:opacity .35s;transform:scale(1.24);z-index:2}
+.th img{z-index:1}
 
 .sub{font-weight:800;font-size:18px;margin:34px 0 14px;letter-spacing:-.02em}
 .play,.hit{display:none}
