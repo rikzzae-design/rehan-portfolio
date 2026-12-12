@@ -37,13 +37,26 @@ h2{font-size:clamp(26px,4vw,36px);letter-spacing:-.03em;line-height:1.15;margin-
 .work{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#12141a;border:1px solid var(--line)}
 .grid.v .work{aspect-ratio:9/16}
 .th{position:absolute;inset:0;background:linear-gradient(135deg,#232733,#12141a)}
-.th img,.th iframe,.th video{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}.th video{background:#000}
-.th iframe{pointer-events:none;opacity:1;transition:opacity .35s;transform:none;z-index:2}
-.th img{z-index:1}
-
+.th.open{position:fixed;inset:0;z-index:30;background:#000}
+.th.open .hit{display:none}
+.th video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.th.open video{object-fit:contain}
+.th iframe{pointer-events:none}
+.th.open iframe{pointer-events:none}
+.th.open iframe{object-fit:contain}
+.x,.snd{position:absolute;z-index:6;border:0;cursor:pointer;font:700 15px Manrope;border-radius:999px;background:rgba(255,255,255,.95);color:#16171a;padding:11px 18px}
+.x{top:16px;right:16px;font-size:20px;padding:6px 15px}
+.snd{bottom:24px;left:50%;transform:translateX(-50%)}
+.th img,.th iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.th iframe{opacity:0;transition:opacity .5s}
 .sub{font-weight:800;font-size:18px;margin:34px 0 14px;letter-spacing:-.02em}
-.play,.hit{display:none}
+.th[data-t="y"] .play{display:none}
+.play{position:absolute;right:14px;bottom:14px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;font-size:12px;padding-left:2px;z-index:2;pointer-events:none}
+.hit{position:absolute;inset:0;z-index:3;background:none;border:0;cursor:pointer}
 .more{display:block;margin:22px auto 0}
+.why{list-style:none;padding:0;max-width:720px}
+.why li{padding:16px 0;border-top:1px solid var(--line);color:var(--mut);font-size:17px}
+.why b{display:block;color:var(--ink);font-size:18px;letter-spacing:-.01em}
 .about{display:flex;gap:26px;align-items:center;max-width:720px}
 .photo{flex:0 0 120px;width:120px;height:120px;border-radius:50%;overflow:hidden;background:var(--line);display:grid;place-items:center;font:800 40px Manrope;color:var(--mut)}
 .photo img{width:100%;height:100%;object-fit:cover}
@@ -75,7 +88,7 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:28px 0}
 <header class="hero">
 <div class="pill"><i></i>Open for long-term work</div>
 <h1>Hi, I'm Rehan.<br>I edit gaming videos for YouTubers.</h1>
-<p>Looking for an editor who stays? I edit your long videos, Shorts and motion graphics every month, so you can focus on creating.</p>
+<p>I'm looking for a few gaming YouTubers to edit for long-term. Send me one clip, get a free 1-minute edit, then decide.</p>
 <div class="tags">Long videos · Shorts · Motion graphics · Captions · Sound design</div>
 <div class="btns"><a class="btn p" href="#work">See my work</a><a class="btn" href="#contact">Hire me as your editor</a></div>
 </header>
@@ -87,6 +100,15 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:28px 0}
 <button class="btn more" id="more" style="display:none">Show more</button>
 </section>
 
+<section id="why" style="padding-bottom:10px">
+<h2>Working with me</h2>
+<ul class="why">
+<li><b>Your style, remembered.</b> I keep notes on how you like your videos, so you never repeat the same feedback.</li>
+<li><b>Clear schedule.</b> Tell me your upload days and I plan around them.</li>
+<li><b>Try before you commit.</b> A free 1-minute edit first. No payment, no pressure.</li>
+</ul>
+</section>
+
 <section id="about">
 <div class="about">
 <div class="photo"><img src="rehan.jpg" alt="Rehan" onerror="this.parentNode.innerHTML='R'"></div>
@@ -96,14 +118,15 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:28px 0}
 
 <section id="contact">
 <div class="contact">
-<h2>Let's work together</h2>
-<p>For editing inquiries and collaborations, reach out through any of these platforms.</p>
-<div class="links"><a class="btn" href="mailto:rikzzae@gmail.com">Email</a><a class="btn" href="https://instagram.com/rikzz.ae" target="_blank" rel="noopener">Instagram</a><button class="btn" id="dc" type="button">Discord: rikzz.ae</button></div>
+<h2>Need an editor for the long run?</h2>
+<p>I'm open for long-term work with YouTubers. Message me, or send 1 clip and get a free 1-minute edit.</p>
+<div class="links"><a class="btn p" href="https://instagram.com/rikzz.ae" target="_blank" rel="noopener">Message on Instagram</a><a class="btn" href="mailto:rikzzae@gmail.com">rikzzae@gmail.com</a><button class="btn" id="dc" type="button">Discord: rikzz.ae</button></div>
 </div>
 </section>
 <footer>© <span id="yr"></span> Rehan</footer>
 </div>
 
+<div id="modal"><button id="close" aria-label="Close">×</button><iframe id="frame" allow="autoplay; fullscreen; encrypted-media" allowfullscreen title="Video"></iframe><a id="alt" target="_blank" rel="noopener">Not loading? Open in a new tab</a></div>
 
 <script>
 /* HOW TO ADD A VIDEO
@@ -130,52 +153,35 @@ var ORDER=["Gaming Videos","Motion Graphics","Talking Head"];
 var $=function(i){return document.getElementById(i)};
 var CATS=ORDER.filter(function(c){return VIDEOS.some(function(v){return v.cat===c})});
 var cur=CATS[0],limit=6;
-function embed(id){return "https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&mute=1&loop=1&playlist="+id+"&controls=0&playsinline=1&rel=0&iv_load_policy=3&disablekb=1&fs=0&cc_load_policy=0&cc=0&enablejsapi=1&origin="+encodeURIComponent(location.origin)}
-function send(th,func,args){
- var f=th.querySelector("iframe");
- if(f&&f.contentWindow)f.contentWindow.postMessage(JSON.stringify({event:"command",func:func,args:args||[]}),"*");
+/* Previews come ONLY from previews/VIDEO_ID.mp4 (clean, no YouTube buttons or logo).
+   Set to true to let YouTube play the preview itself when an mp4 is missing (shows YouTube title/logo briefly). */
+var YT_FALLBACK=true;
+function embed(id){return "https://www.youtube.com/embed/"+id+"?autoplay=1&mute=1&loop=1&playlist="+id+"&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1&fs=0&cc_load_policy=0&enablejsapi=1"}
+function listen(f){try{f.contentWindow.postMessage(JSON.stringify({event:"listening",id:1,channel:"widget"}),"*")}catch(x){}}
+function mk(th){
+ if(th.querySelector("iframe"))return;
+ var f=document.createElement("iframe");f.allow="autoplay";f.tabIndex=-1;f.title="";
+ f.onload=function(){listen(f);setTimeout(function(){f.style.opacity=1},4200)};
+ f.src=embed(th.dataset.y);th.insertBefore(f,th.querySelector(".hit"));
 }
-function pausePreview(th){
- if(!th)return;
- var f=th.querySelector("iframe"),v=th.querySelector("video");
- if(f)send(th,"pauseVideo");
- if(v)v.pause();
-}
-var activePreview=null;
+window.pvErr=function(v){var t=v.parentNode;v.remove();t.dataset.np="1";if(YT_FALLBACK&&t.dataset.vis==="1")mk(t)};
+window.addEventListener("message",function(e){
+ if(String(e.origin).indexOf("youtube.com")<0)return;
+ var d;try{d=JSON.parse(e.data)}catch(x){return}
+ if(d&&d.event==="onStateChange"&&d.info===0&&e.source){
+  e.source.postMessage(JSON.stringify({event:"command",func:"seekTo",args:[0,true]}),"*");
+  e.source.postMessage(JSON.stringify({event:"command",func:"playVideo",args:[]}),"*")}
+});
 var obs=("IntersectionObserver" in window)?new IntersectionObserver(function(es){es.forEach(function(e){
- var th=e.target,vid=th.querySelector("video");
- th.dataset.inview=e.isIntersecting?"1":"0";
- if(e.isIntersecting){
-  if(activePreview && activePreview!==th)pausePreview(activePreview);
-  activePreview=th;
-  if(th.dataset.t==="d"){
-   if(vid){
-    if(!vid.src){vid.src="https://drive.google.com/uc?export=download&id="+encodeURIComponent(th.dataset.id);vid.load();}
-    if(vid.readyState>=2){var p=vid.play();if(p&&p.catch)p.catch(function(){});}
-    else vid.onloadeddata=function(){if(th.dataset.inview==="1"){var p=vid.play();if(p&&p.catch)p.catch(function(){})}};
-   }
-  }else if(th.dataset.started==="1"){
-   send(th,"playVideo");
-  }else{
-   var f=document.createElement("iframe");
-   f.src=embed(th.dataset.y);
-   f.title="Muted video preview";
-   f.allow="autoplay; encrypted-media; picture-in-picture";
-   f.loading="eager";
-   f.tabIndex=-1;
-   f.referrerPolicy="strict-origin-when-cross-origin";
-   th.appendChild(f);
-   th.dataset.started="1";
-  }
- }else{
-  pausePreview(th);
-  if(activePreview===th)activePreview=null;
- }
-})},{rootMargin:"180px 0px",threshold:.2}):null;
+ var th=e.target,f=th.querySelector("iframe"),v=th.querySelector("video");
+ th.dataset.vis=e.isIntersecting?"1":"";
+ if(e.isIntersecting){if(v){var p=v.play();if(p&&p.catch)p.catch(function(){})}else if(th.dataset.np&&YT_FALLBACK){mk(th)}}
+ else{if(v)v.pause();if(f&&!th.classList.contains("open"))f.remove()}
+})},{rootMargin:"300px 0px",threshold:.01}):null;
 function card(v){
  var thumb=v.y?"https://i.ytimg.com/vi/"+v.y+"/hqdefault.jpg":"https://drive.google.com/thumbnail?id="+v.d+"&sz=w800";
- var media=v.y?'<img loading="lazy" alt="" src="'+thumb+'">':'<video muted loop playsinline preload="none" disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback" poster="'+thumb+'"></video>';
- return '<div class="work"><div class="th" data-y="'+(v.y||"")+'" data-id="'+(v.y||v.d)+'" data-t="'+(v.y?"y":"d")+'" data-s="'+(v.s?1:0)+'">'+media+'</div></div>';
+ var pv=v.y?'<video muted loop playsinline autoplay preload="auto" src="previews/'+v.y+'.mp4" onerror="pvErr(this)"></video>':"";
+ return '<div class="work"><div class="th" data-y="'+(v.y||"")+'" data-id="'+(v.y||v.d)+'" data-t="'+(v.y?"y":"d")+'" data-s="'+(v.s?1:0)+'"><img loading="eager" alt="" src="'+thumb+'" onerror="this.remove()">'+pv+'<span class="play">▶</span><button class="hit" aria-label="Play video"></button></div></div>';
 }
 function render(){
  $("tabs").innerHTML=CATS.length>1?CATS.map(function(c){return '<button class="tab'+(c===cur?' on':'')+'" data-c="'+c+'">'+c+'</button>'}).join(""):"";
@@ -184,13 +190,45 @@ function render(){
  if(tall.length)h+='<div class="sub">Shorts</div><div class="grid v">'+tall.map(card).join("")+'</div>';
  $("grid").innerHTML=h;
  $("more").style.display=wide.length>limit?"block":"none";
- if(obs)$("grid").querySelectorAll(".th[data-t]").forEach(function(t){obs.observe(t)});
+ if(obs)$("grid").querySelectorAll(".th").forEach(function(t){if(t.dataset.y)obs.observe(t)});
+}
+function cmd(th,fn){var f=th.querySelector("iframe");if(f&&f.contentWindow)f.contentWindow.postMessage(JSON.stringify({event:"command",func:fn,args:[]}),"*")}
+var openTh=null;
+function expand(th){
+ var f=th.querySelector("iframe");
+ if(!f){f=document.createElement("iframe");f.allow="autoplay";f.style.opacity=0;
+  f.onload=function(){listen(f);setTimeout(function(){f.style.opacity=1;var v=th.querySelector("video");if(v)v.pause()},4200)};
+  f.src=embed(th.dataset.y);th.insertBefore(f,th.querySelector(".hit"))}
+ th.classList.add("open");openTh=th;document.body.style.overflow="hidden";
+ var x=document.createElement("button");x.className="x";x.textContent="✕";x.setAttribute("aria-label","Close");
+ var b=document.createElement("button");b.className="snd";b.textContent="🔊 Sound on";b.dataset.on="0";
+ th.appendChild(x);th.appendChild(b);
+}
+function collapse(){
+ if(!openTh)return;
+ var th=openTh,v=th.querySelector("video"),f=th.querySelector("iframe");
+ th.classList.remove("open");
+ th.querySelectorAll(".x,.snd").forEach(function(n){n.remove()});
+ if(v&&f){f.remove();var p=v.play();if(p&&p.catch)p.catch(function(){})}else cmd(th,"mute");
+ openTh=null;document.body.style.overflow="";
 }
 document.addEventListener("click",function(e){
- var t=e.target.closest(".tab");
- if(t){cur=t.dataset.c;limit=6;render();return;}
- if(e.target.closest("#more")){limit+=6;render();}
+ var t=e.target.closest(".tab"),h=e.target.closest(".hit");
+ if(t){cur=t.dataset.c;limit=6;render();return}
+ if(e.target.closest(".x")){collapse();return}
+ var sb=e.target.closest(".snd");
+ if(sb){var on=sb.dataset.on==="1";cmd(openTh,on?"mute":"unMute");if(!on){var f=openTh.querySelector("iframe");if(f&&f.contentWindow)f.contentWindow.postMessage(JSON.stringify({event:"command",func:"setVolume",args:[100]}),"*")}sb.dataset.on=on?"0":"1";sb.textContent=on?"🔊 Sound on":"🔇 Mute";return}
+ if(h){var th=h.parentNode;
+  if(th.dataset.t==="y"){expand(th);return}
+  var id=th.dataset.id;
+  $("frame").src="https://drive.google.com/file/d/"+id+"/preview";
+  $("alt").href="https://drive.google.com/file/d/"+id+"/view";
+  $("modal").className="on"+(th.dataset.s==="1"?" v":"");document.body.style.overflow="hidden";return}
+ if(e.target.id==="modal"||e.target.id==="close")shut();
 });
+$("more").onclick=function(){limit+=6;render()};
+function shut(){$("modal").className="";$("frame").src="";if(!openTh)document.body.style.overflow=""}
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){collapse();shut()}});
 $("dc").onclick=function(){var b=this;try{navigator.clipboard.writeText("rikzz.ae").then(function(){b.textContent="Copied: rikzz.ae"})}catch(x){}};
 $("yr").textContent=new Date().getFullYear();
 render();
