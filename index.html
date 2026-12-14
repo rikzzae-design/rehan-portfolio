@@ -79,7 +79,7 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:28px 0}
 .bar.t{top:0}.bar.b{bottom:0}
 .bar.off.t{transform:translateY(-101%)}.bar.off.b{transform:translateY(101%)}
 #stage{display:none;position:absolute;inset:0;z-index:3;background:none;border:0;cursor:pointer}
-#msnd{z-index:5;bottom:8px;transition:opacity .25s ease,visibility .25s ease}#msnd.fade-out{opacity:0;visibility:hidden;pointer-events:none}
+#msnd{z-index:5;bottom:0px;transition:opacity .2s ease,visibility .2s ease}#msnd.fade-out{opacity:0;visibility:hidden;pointer-events:none}
 #modal.drive #pw iframe{pointer-events:auto}
 #modal.drive .bar,#modal.drive #stage,#modal.drive #msnd{display:none}
 #modal.v #pw{width:min(380px,100%);aspect-ratio:9/16;max-height:82vh}
@@ -237,7 +237,7 @@ function send(f,fn,a){try{f.contentWindow.postMessage(JSON.stringify({event:"com
 function listen(f){try{f.contentWindow.postMessage(JSON.stringify({event:"listening",id:1,channel:"widget"}),"*")}catch(x){}}
 function nocc(f){["captions","cc"].forEach(function(m){send(f,"unloadModule",[m])});send(f,"setOption",["captions","track",{}])}
 function bars(off){document.querySelectorAll("#pw .bar").forEach(function(b){b.classList[off?"add":"remove"]("off")})}
-function showMuteBriefly(){var m=$("msnd");m.classList.remove("fade-out");clearTimeout(m._fadeTimer);m._fadeTimer=setTimeout(function(){if($("modal").classList.contains("on"))m.classList.add("fade-out")},2000)}
+function showMuteBriefly(){var m=$("msnd");m.classList.remove("fade-out");clearTimeout(m._fadeTimer);m._fadeTimer=setTimeout(function(){if($("modal").classList.contains("on"))m.classList.add("fade-out")},1000)}
 $("modal").addEventListener("mousemove",showMuteBriefly);$("modal").addEventListener("touchstart",showMuteBriefly,{passive:true});
 function openYT(id,short){
  var f=$("frame");clearTimeout(yTimer);ystate=-1;bars(false);
