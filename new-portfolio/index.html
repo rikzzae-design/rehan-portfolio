@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f3ee">
+<title>Rehan | Video Editor & Motion Designer</title>
+<meta name="description" content="Video editing, motion design and animation for creators and brands.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f5f3ee;--ink:#171916;--muted:#777970;--line:#dcdad2;--lime:#c9f36a;--dark:#20231e;--max:1160px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}.shell{width:min(var(--max),calc(100% - 64px));margin:auto}
+header{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.logo{font:800 21px Manrope,sans-serif;letter-spacing:-.07em;text-decoration:none}.logo span{color:#7a9e32}
+nav{display:flex;gap:30px}nav a{font-size:13px;text-decoration:none;color:var(--muted)}nav a:hover{color:var(--ink)}
+.hero{padding:112px 0 94px;display:grid;grid-template-columns:1.35fr .65fr;gap:50px;align-items:end}
+.eyebrow,.index{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:#728d38}
+h1{font:800 clamp(54px,8vw,104px)/.94 Manrope,sans-serif;letter-spacing:-.085em;margin:22px 0 28px;max-width:800px}
+h1 em{font-style:normal;color:#8a8d81}
+.hero-text{font-size:17px;line-height:1.8;color:#5f625a;max-width:390px;margin:0 0 9px}
+.hero-foot{display:flex;gap:20px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:28px}
+.hero-foot span:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#8da84e;margin:0 9px 1px 0}
+.hero-aside{border-left:1px solid var(--line);padding:0 0 4px 28px}
+.hero-aside strong{display:block;font:700 18px Manrope,sans-serif;letter-spacing:-.04em;margin-bottom:10px}
+.hero-aside p{font-size:13px;line-height:1.8;color:var(--muted);margin:0}
+section{padding:78px 0;border-top:1px solid var(--line)}
+.section-top{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:34px}
+h2{font:700 clamp(34px,4.5vw,54px)/1.03 Manrope,sans-serif;letter-spacing:-.07em;margin:9px 0 0}
+.section-desc{font-size:13px;line-height:1.7;color:var(--muted);max-width:300px;text-align:right}
+.clients{display:flex;gap:12px;flex-wrap:wrap}
+.client{font:700 15px Manrope,sans-serif;letter-spacing:-.03em;padding:17px 22px;border:1px solid var(--line);border-radius:3px;background:#faf9f5}
+.group{margin-top:42px}.group:first-of-type{margin-top:0}
+.group-head{display:flex;align-items:baseline;gap:12px;margin-bottom:17px}
+h3{font:700 20px Manrope,sans-serif;letter-spacing:-.045em;margin:0}
+.count{font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.grid.shorts{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{min-width:0;cursor:pointer}
+.thumb{position:relative;overflow:hidden;aspect-ratio:16/9;background:#d5d4cc;border-radius:4px}
+.shorts .thumb{aspect-ratio:9/16}
+.thumb img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .5s}
+.card:hover .thumb img{transform:scale(1.04)}
+.thumb:after{content:"↗";position:absolute;right:12px;bottom:12px;width:34px;height:34px;border-radius:50%;background:var(--lime);display:grid;place-items:center;font-size:17px;opacity:0;transform:translateY(5px);transition:.2s}
+.card:hover .thumb:after,.card:focus-visible .thumb:after{opacity:1;transform:none}
+.card-name{font-size:13px;color:#55584f;margin-top:10px}
+.personal{display:grid;grid-template-columns:1fr 1fr;gap:44px}
+.personal h3{font-size:23px;margin-bottom:10px}
+.personal p{font-size:14px;line-height:1.8;color:var(--muted);max-width:450px;margin:0 0 18px}
+.personal .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.personal .thumb{aspect-ratio:16/10}
+.pitch{background:var(--dark);color:#f4f3ec;padding:72px;border-radius:4px;position:relative;overflow:hidden}
+.pitch:after{content:"";position:absolute;width:360px;height:360px;border-radius:50%;background:var(--lime);filter:blur(130px);opacity:.13;right:-80px;top:-150px}
+.pitch h2{font-size:clamp(38px,5.8vw,70px);max-width:800px;position:relative;z-index:1}
+.pitch p{max-width:690px;color:#bfc2b6;font-size:15px;line-height:1.9;margin:24px 0 0;position:relative;z-index:1}
+.pitch .closing{color:#f4f3ec;font-weight:600}
+.contact{display:flex;gap:24px;flex-wrap:wrap;margin-top:30px;position:relative;z-index:1;font-size:13px}
+.contact a{text-decoration:none;border-bottom:1px solid #71756a;padding-bottom:4px}.contact a:hover{color:var(--lime);border-color:var(--lime)}
+footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:30px 0 38px;color:var(--muted);font-size:11px;letter-spacing:.05em}
+#viewer{display:none;position:fixed;inset:0;z-index:50;background:rgba(12,13,11,.96);align-items:center;justify-content:center;padding:24px}
+#viewer.open{display:flex}#frame{width:min(1080px,100%);aspect-ratio:16/9;border:0;background:#000}
+#viewer.vertical #frame{width:min(400px,100%);height:min(82vh,760px);aspect-ratio:9/16}
+#close{position:absolute;top:18px;right:28px;color:white;font-size:34px;cursor:pointer;line-height:1}
+@media(max-width:850px){.shell{width:calc(100% - 40px)}.hero{grid-template-columns:1fr;gap:28px;padding:80px 0}.hero-aside{border-left:0;border-top:1px solid var(--line);padding:20px 0 0}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.shorts{grid-template-columns:repeat(3,minmax(0,1fr))}.pitch{padding:48px 34px}}
+@media(max-width:560px){.shell{width:calc(100% - 32px)}header{height:70px}nav{gap:13px}nav a{font-size:11px}.hero{padding:68px 0 62px}h1{font-size:clamp(48px,14vw,72px)}.hero-text{font-size:15px}.hero-foot{gap:12px;flex-direction:column}section{padding:58px 0}.section-top{display:block;margin-bottom:26px}.section-desc{text-align:left;margin-top:12px}.grid{grid-template-columns:1fr;gap:20px}.grid.shorts{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.personal{grid-template-columns:1fr;gap:34px}.personal .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pitch{padding:38px 24px}.contact{gap:18px}#viewer{padding:14px}#close{top:8px;right:14px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header><a class="logo" href="#">REHAN<span>.</span></a><nav><a href="#work">Work</a><a href="#clients">Clients</a><a href="#personal">Personal</a><a href="#contact">Contact</a></nav></header>
+<main>
+<div class="hero">
+<div><div class="eyebrow">Video editor / motion designer</div><h1>Ideas into<br><em>moving stories.</em></h1><div class="hero-foot"><span>YouTube & short-form</span><span>Motion design</span><span>Animation</span></div></div>
+<div class="hero-aside"><strong>Hi, I'm Rehan.</strong><p>I work with creators and brands to shape raw footage into clear, engaging videos. From long-form storytelling to short-form edits and motion-led visuals, I focus on pacing, detail and the viewer's experience.</p></div>
+</div>
+
+<section id="clients"><div class="section-top"><div><div class="index">01 / Collaborations</div><h2>People I've worked with</h2></div><p class="section-desc">Creators and teams I've had the opportunity to work alongside.</p></div><div class="clients"><div class="client">Raz Kalfi</div><div class="client">Vibes.ae</div></div></section>
+
+<section id="work"><div class="section-top"><div><div class="index">02 / Selected work</div><h2>My recent work</h2></div><p class="section-desc">A selection of projects across different formats and visual styles.</p></div>
+<div class="group"><div class="group-head"><h3>Gaming</h3><span class="count">03 projects</span></div><div class="grid" id="gaming"></div></div>
+<div class="group"><div class="group-head"><h3>Short-form gaming videos</h3><span class="count">Shorts</span></div><div class="grid shorts" id="shorts"></div></div>
+<div class="group"><div class="group-head"><h3>Motion design / animation</h3><span class="count">Selected projects</span></div><div class="grid" id="motion"></div></div>
+</section>
+
+<section id="personal"><div class="section-top"><div><div class="index">03 / Experiments</div><h2>Personal projects</h2></div><p class="section-desc">Independent work, creative tests and ideas made outside client briefs.</p></div>
+<div class="personal">
+<div><h3>Talking head</h3><p>Story-first edits with clean pacing, supporting graphics, sound design and visual clarity.</p><div class="grid" id="talking"></div></div>
+<div><h3>Motion & creative experiments</h3><p>Motion studies, animation, typography and visual ideas made to explore different styles.</p><div class="grid" id="experiments"></div></div>
+</div></section>
+
+<section><div class="pitch"><div class="index">04 / Let's work</div><h2>Make every second feel intentional.</h2><p>Strong editing is more than clean cuts. It's knowing what to show, when to build energy and how to keep a story moving. I bring together pacing, sound design, motion and visual detail to make content that feels polished and easy to follow.</p><p class="closing">Have a project in mind? Let's create something worth watching.</p><div class="contact" id="contact"><a href="mailto:rikzzae@gmail.com">rikzzae@gmail.com</a><a href="https://instagram.com/rikzz.ae" target="_blank" rel="noopener">Instagram @rikzz.ae ↗</a><span>Discord: rikzz.ae</span></div></div></section>
+</main>
+<footer><span>© <span id="year"></span> REHAN</span><span>VIDEO EDITING · MOTION DESIGN · ANIMATION</span></footer>
+</div>
+<div id="viewer" aria-hidden="true"><span id="close" role="button" tabindex="0" aria-label="Close video">×</span><iframe id="frame" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen title="Portfolio video"></iframe></div>
+<script>
+const media={
+ gaming:[["wEokxh7aP3U","Gaming edit 01"],["T0JFL3bt5-g","Gaming edit 02"],["HhL7Pf-8jv8","Gaming edit 03"]],
+ shorts:[["SEdve1IhXlA","Short-form edit 01"],["BVpMKHm-_x8","Short-form edit 02"],["-dda7kyjFg0","Short-form edit 03"]],
+ motion:[["14Bqalapc3lMG563-Q4h6qBbIwQXmEPpC","Motion design 01"],["1VaY3MYcKD92z4TM443QkHv_Z24_wGHvr","Motion design 02"],["1At2FmN_SakKPJVJOiNeaDlVqV36jIrPW","Animation project"]],
+ talking:[["1rbeidVC5_Q93Mcl5lR0i9iQ7fFMNxKAY","Talking head 01"],["1aypvGxQ7cr20zt6bXpatHLUZok5O7-WL","Talking head 02"],["1SJpJPIzjd81b50FwXvH5KpcRmHZcMpJO","Talking head 03"]],
+ experiments:[["1VaY3MYcKD92z4TM443QkHv_Z24_wGHvr","Motion study"],["1At2FmN_SakKPJVJOiNeaDlVqV36jIrPW","Animation experiment"]]
+};
+function addCards(target,items,vertical=false,drive=false){
+ const root=document.getElementById(target);
+ items.forEach(([id,title])=>{
+  const el=document.createElement("div");el.className="card";el.tabIndex=0;el.setAttribute("role","button");el.setAttribute("aria-label","Play "+title);
+  el.dataset.id=id;el.dataset.drive=drive?"1":"0";el.dataset.vertical=vertical?"1":"0";
+  const src=drive?"https://drive.google.com/thumbnail?id="+id+"&sz=w900":"https://i.ytimg.com/vi/"+id+"/hqdefault.jpg";
+  el.innerHTML='<div class="thumb"><img loading="lazy" src="'+src+'" alt="'+title+' thumbnail"></div><div class="card-name">'+title+'</div>';
+  root.appendChild(el);
+ });
+}
+addCards("gaming",media.gaming);addCards("shorts",media.shorts,true);addCards("motion",media.motion,false,true);addCards("talking",media.talking.slice(0,2),false,true);addCards("experiments",media.experiments,false,true);
+const viewer=document.getElementById("viewer"),frame=document.getElementById("frame");
+function openCard(card){const id=card.dataset.id,drive=card.dataset.drive==="1",vertical=card.dataset.vertical==="1";viewer.classList.toggle("vertical",vertical);viewer.classList.add("open");viewer.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";frame.src=drive?"https://drive.google.com/file/d/"+id+"/preview":"https://www.youtube.com/embed/"+id+"?autoplay=1&rel=0&modestbranding=1";}
+function closeCard(){viewer.classList.remove("open","vertical");viewer.setAttribute("aria-hidden","true");frame.src="";document.body.style.overflow="";}
+document.addEventListener("click",e=>{const card=e.target.closest(".card");if(card){openCard(card);return}if(e.target.id==="viewer"||e.target.id==="close")closeCard();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeCard();if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("card")){e.preventDefault();openCard(e.target)}if((e.key==="Enter"||e.key===" ")&&e.target.id==="close"){e.preventDefault();closeCard()}});
+document.getElementById("year").textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
