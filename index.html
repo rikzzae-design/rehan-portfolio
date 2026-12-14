@@ -34,15 +34,13 @@ h2{font-size:clamp(26px,4vw,36px);letter-spacing:-.03em;line-height:1.15;margin-
 .note{font-size:13px;color:var(--mut);margin-bottom:16px}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
 .grid.v{grid-template-columns:repeat(3,1fr)}
-.work{position:relative;aspect-ratio:16/9;border-radius:26px;overflow:hidden;background:#12141a;border:1px solid var(--line)}
+.work{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#12141a;border:1px solid var(--line)}
 .grid.v .work{aspect-ratio:9/16}
 .th{position:absolute;inset:0;background:linear-gradient(135deg,#232733,#12141a)}
 .th.open{position:fixed;inset:0;z-index:30;background:#000}
 .th.open .hit{display:none}
-.th.open .play{display:none}
 .th video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .th.open video{object-fit:contain}
-.th video{background:#12141a}
 .th iframe{pointer-events:none}
 .th.open iframe{pointer-events:none}
 .th.open iframe{object-fit:contain}
@@ -102,7 +100,7 @@ html,body{overflow-x:hidden}
  .tabs::-webkit-scrollbar{display:none}
  .tab{flex:0 0 auto;min-height:42px}
  .grid{gap:14px}
- .work{border-radius:22px}
+ .work{border-radius:14px}
  .sub{margin:26px 0 12px}
  .grid.v{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -18px;padding:0 18px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
  .grid.v::-webkit-scrollbar{display:none}
@@ -149,7 +147,7 @@ html,body{overflow-x:hidden}
 <section id="about">
 <div class="about">
 <div class="photo"><img src="rehan.jpg" alt="Rehan" onerror="this.parentNode.innerHTML='R'"></div>
-<div><h2 style="margin-bottom:8px">About me</h2><p>I'm Rehan, a video editor for gaming YouTubers. I edit long videos and Shorts: I cut the boring parts, add captions, sound effects and motion graphics, so viewers stay till the end. I've been editing for 2+ years and I want to be the regular editor for a few creators. Send me one clip and I'll edit a free 1-minute sample on your own footage.</p></div>
+<div><h2 style="margin-bottom:8px">About me</h2><p>I started with anime edits and now edit gaming videos. I want to work with creators for the long run, as their regular editor.</p></div>
 </div>
 </section>
 
@@ -167,11 +165,9 @@ html,body{overflow-x:hidden}
 
 <script>
 /* HOW TO ADD A VIDEO
-   Own file (instant, plays with sound on click):  {f:"minecraft-creator", cat:"Gaming Videos"}
-      -> put videos/minecraft-creator.mp4 and videos/minecraft-creator.jpg (poster image) in the repo. Vertical Short: add s:1.  No audio in the file: add a:0
-   YouTube (thumbnail + play icon, plays in a popup):  {y:"YOUTUBE_ID", cat:"Gaming Videos"}   (Short: add s:1)
-   Google Drive (plays on click in a popup):        {d:"DRIVE_ID", cat:"Motion Graphics"} */
-var AUTOPLAY=false;
+   YouTube (autoplays):  {y:"YOUTUBE_ID", cat:"Gaming Videos"}   vertical Short: add  s:1
+   Google Drive (plays on click, no autoplay):  {d:"DRIVE_ID", cat:"Motion Graphics"}
+   YOUTUBE_ID = the part after v= or after /shorts/ in the link. The first video in a tab is shown first. */
 var VIDEOS=[
 {y:"wEokxh7aP3U",cat:"Gaming Videos"},
 {y:"T0JFL3bt5-g",cat:"Gaming Videos"},
@@ -191,26 +187,47 @@ var VIDEOS=[
 var ORDER=["Gaming Videos","Motion Graphics","Talking Head"];
 var $=function(i){return document.getElementById(i)};
 var CATS=ORDER.filter(function(c){return VIDEOS.some(function(v){return v.cat===c})});
-var cur=CATS[0],limit=6,openTh=null;
-
-function card(v){
- if(v.f){
-  return '<div class="work"><div class="th" data-t="f" data-f="'+v.f+'" data-a="'+(v.a===0?0:1)+'"><video muted loop playsinline preload="none" poster="videos/'+v.f+'.jpg" data-src="videos/'+v.f+'.mp4"></video><span class="play">▶</span><button class="hit" aria-label="Open video"></button></div></div>';
- }
- if(v.y){
-  return '<div class="work"><div class="th" data-t="y" data-id="'+v.y+'" data-s="'+(v.s?1:0)+'"><img alt="" src="https://i.ytimg.com/vi/'+v.y+'/hqdefault.jpg" onerror="this.remove()"><span class="play">▶</span><button class="hit" aria-label="Play video"></button></div></div>';
- }
- return '<div class="work"><div class="th" data-t="d" data-id="'+v.d+'" data-s="'+(v.s?1:0)+'"><img alt="" src="https://drive.google.com/thumbnail?id='+v.d+'&sz=w800" onerror="this.remove()"><span class="play">▶</span><button class="hit" aria-label="Play video"></button></div></div>';
+var cur=CATS[0],limit=6;
+/* Previews come ONLY from previews/VIDEO_ID.mp4 (clean, no YouTube buttons or logo).
+   Set to true to let YouTube play the preview itself when an mp4 is missing (shows YouTube title/logo briefly). */
+var YT_FALLBACK=true;
+function embed(id){return "https://www.youtube.com/embed/"+id+"?autoplay=1&mute=1&loop=1&playlist="+id+"&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1&fs=0&cc_load_policy=0&enablejsapi=1"}
+function nocc(f){try{var w=f.contentWindow;["captions","cc"].forEach(function(m){w.postMessage(JSON.stringify({event:"command",func:"unloadModule",args:[m]}),"*")});w.postMessage(JSON.stringify({event:"command",func:"setOption",args:["captions","track",{}]}),"*")}catch(x){}}
+function pl(f){try{f.contentWindow.postMessage(JSON.stringify({event:"command",func:"playVideo",args:[]}),"*")}catch(x){}}
+function reveal(f){if(f.style.opacity==="1"||f.dataset.rv)return;f.dataset.rv="1";nocc(f);setTimeout(function(){nocc(f);f.style.opacity=1;f.dataset.rv=""},3000)}
+function hideAll(){document.querySelectorAll(".th iframe").forEach(function(f){f.style.opacity=0;try{f.contentWindow.postMessage(JSON.stringify({event:"command",func:"pauseVideo",args:[]}),"*")}catch(x){}})}
+function showAll(){document.querySelectorAll(".th iframe").forEach(function(f){var th=f.parentNode,r=th.getBoundingClientRect();if(th.classList.contains("open")||(r.bottom>0&&r.top<innerHeight)){pl(f);reveal(f)}})}
+function listen(f){try{f.contentWindow.postMessage(JSON.stringify({event:"listening",id:1,channel:"widget"}),"*")}catch(x){}}
+var Q=[],busy=false;
+function enqueue(th){Q.push(th);if(!busy)runQ()}
+function runQ(){var th=Q.shift();if(!th){busy=false;return}busy=true;mk(th);setTimeout(runQ,220)}
+function mk(th){
+ if(th.querySelector("iframe"))return;
+ var f=document.createElement("iframe");f.allow="autoplay";f.tabIndex=-1;f.title="";
+ f.onload=function(){listen(f);nocc(f);[250,900,1800,2600].forEach(function(t){setTimeout(function(){pl(f)},t)});setTimeout(function(){nocc(f)},1200);setTimeout(function(){nocc(f);f.style.opacity=1},3200)};
+ f.src=embed(th.dataset.y);th.insertBefore(f,th.querySelector(".hit"));
 }
+window.pvErr=function(v){var t=v.parentNode;v.remove();t.dataset.np="1";if(YT_FALLBACK&&t.dataset.vis==="1")enqueue(t)};
+window.addEventListener("message",function(e){
+ if(String(e.origin).indexOf("youtube.com")<0)return;
+ var d;try{d=JSON.parse(e.data)}catch(x){return}
+ if(d&&d.event==="onStateChange"&&(d.info===-1||d.info===5)&&e.source){e.source.postMessage(JSON.stringify({event:"command",func:"playVideo",args:[]}),"*")}
+ if(d&&d.event==="onStateChange"&&d.info===1&&e.source){["captions","cc"].forEach(function(m){e.source.postMessage(JSON.stringify({event:"command",func:"unloadModule",args:[m]}),"*")})}
+ if(d&&d.event==="onStateChange"&&d.info===0&&e.source){
+  e.source.postMessage(JSON.stringify({event:"command",func:"seekTo",args:[0,true]}),"*");
+  e.source.postMessage(JSON.stringify({event:"command",func:"playVideo",args:[]}),"*")}
+});
 var obs=("IntersectionObserver" in window)?new IntersectionObserver(function(es){es.forEach(function(e){
- var th=e.target,v=th.querySelector("video");if(!v)return;
+ var th=e.target,f=th.querySelector("iframe"),v=th.querySelector("video");
  th.dataset.vis=e.isIntersecting?"1":"";
- if(e.isIntersecting){
-  if(!v.getAttribute("src"))v.src=v.dataset.src;
-  var p=v.play();if(p&&p.catch)p.catch(function(){});
- }else if(!th.classList.contains("open")){v.pause()}
-})},{rootMargin:"250px 150px",threshold:.01}):null;
-
+ if(e.isIntersecting){if(v){var p=v.play();if(p&&p.catch)p.catch(function(){})}else if(th.dataset.np&&YT_FALLBACK){if(f){cmd(th,"playVideo");reveal(f)}else enqueue(th)}}
+ else{if(v)v.pause();if(f&&!th.classList.contains("open"))cmd(th,"pauseVideo")}
+})},{rootMargin:"300px 200px",threshold:.01}):null;
+function card(v){
+ var thumb=v.y?"https://i.ytimg.com/vi/"+v.y+"/hqdefault.jpg":"https://drive.google.com/thumbnail?id="+v.d+"&sz=w800";
+ var pv=v.y?'<video muted loop playsinline autoplay preload="auto" src="previews/'+v.y+'.mp4" onerror="pvErr(this)"></video>':"";
+ return '<div class="work"><div class="th" data-y="'+(v.y||"")+'" data-id="'+(v.y||v.d)+'" data-t="'+(v.y?"y":"d")+'" data-s="'+(v.s?1:0)+'"><img loading="eager" alt="" src="'+thumb+'" onerror="this.remove()">'+pv+'<span class="play">▶</span><button class="hit" aria-label="Play video"></button></div></div>';
+}
 function render(){
  $("tabs").innerHTML=CATS.length>1?CATS.map(function(c){return '<button class="tab'+(c===cur?' on':'')+'" data-c="'+c+'">'+c+'</button>'}).join(""):"";
  var all=VIDEOS.filter(function(v){return v.cat===cur}),wide=all.filter(function(v){return !v.s}),tall=all.filter(function(v){return v.s});
@@ -218,52 +235,49 @@ function render(){
  if(tall.length)h+='<div class="sub">Shorts</div><div class="grid v">'+tall.map(card).join("")+'</div>';
  $("grid").innerHTML=h;
  $("more").style.display=wide.length>limit?"block":"none";
- if(!AUTOPLAY){}
- else if(obs)$("grid").querySelectorAll(".th[data-t=f]").forEach(function(t){obs.observe(t)});
- else $("grid").querySelectorAll(".th[data-t=f] video").forEach(function(v){v.src=v.dataset.src;v.play()});
+ if(obs)$("grid").querySelectorAll(".th").forEach(function(t){if(t.dataset.y)obs.observe(t)});
 }
+function cmd(th,fn){var f=th.querySelector("iframe");if(f&&f.contentWindow)f.contentWindow.postMessage(JSON.stringify({event:"command",func:fn,args:[]}),"*")}
+var openTh=null;
 function expand(th){
- var v=th.querySelector("video");if(!v.getAttribute("src"))v.src=v.dataset.src;
+ var f=th.querySelector("iframe");
+ if(!f){f=document.createElement("iframe");f.allow="autoplay";f.style.opacity=0;
+  f.onload=function(){listen(f);nocc(f);setTimeout(function(){nocc(f)},1200);setTimeout(function(){nocc(f);f.style.opacity=1;var v=th.querySelector("video");if(v)v.pause()},4200)};
+  f.src=embed(th.dataset.y);th.insertBefore(f,th.querySelector(".hit"))}
  th.classList.add("open");openTh=th;document.body.style.overflow="hidden";
- var x=document.createElement("button");x.className="x";x.textContent="×";x.setAttribute("aria-label","Close");th.appendChild(x);
- if(th.dataset.a!=="0"){
-  var b=document.createElement("button");b.className="snd";th.appendChild(b);
-  v.muted=false;v.volume=1;
-  var pr=v.play();if(pr&&pr.catch)pr.catch(function(){v.muted=true;v.play()});
-  b.textContent=v.muted?"🔊 Sound on":"🔇 Mute";
-  b.onclick=function(ev){ev.stopPropagation();v.muted=!v.muted;b.textContent=v.muted?"🔊 Sound on":"🔇 Mute"};
- }
+ var x=document.createElement("button");x.className="x";x.textContent="✕";x.setAttribute("aria-label","Close");
+ var b=document.createElement("button");b.className="snd";b.textContent="🔊 Sound on";b.dataset.on="0";
+ th.appendChild(x);th.appendChild(b);
 }
 function collapse(){
  if(!openTh)return;
- var th=openTh,v=th.querySelector("video");
- th.classList.remove("open");th.querySelectorAll(".x,.snd").forEach(function(n){n.remove()});
- v.muted=true;openTh=null;document.body.style.overflow="";
+ var th=openTh,v=th.querySelector("video"),f=th.querySelector("iframe");
+ th.classList.remove("open");
+ th.querySelectorAll(".x,.snd").forEach(function(n){n.remove()});
+ if(v&&f){f.remove();var p=v.play();if(p&&p.catch)p.catch(function(){})}else cmd(th,"mute");
+ openTh=null;document.body.style.overflow="";
 }
 document.addEventListener("click",function(e){
  var t=e.target.closest(".tab"),h=e.target.closest(".hit");
  if(t){cur=t.dataset.c;limit=6;render();return}
  if(e.target.closest(".x")){collapse();return}
+ var sb=e.target.closest(".snd");
+ if(sb){var on=sb.dataset.on==="1";cmd(openTh,on?"mute":"unMute");if(!on){var f=openTh.querySelector("iframe");if(f&&f.contentWindow)f.contentWindow.postMessage(JSON.stringify({event:"command",func:"setVolume",args:[100]}),"*")}sb.dataset.on=on?"0":"1";sb.textContent=on?"🔊 Sound on":"🔇 Mute";return}
  if(h){var th=h.parentNode;
-  if(th.dataset.t==="f"){expand(th);return}
-  if(th.dataset.t==="y"){var yid=th.dataset.id;
-   $("frame").src="https://www.youtube.com/embed/"+yid+"?autoplay=1&rel=0&playsinline=1";
-   $("alt").href="https://www.youtube.com/watch?v="+yid;
-   $("modal").className="on"+(th.dataset.s==="1"?" v":"");document.body.style.overflow="hidden";return}
+  if(th.dataset.t==="y"){expand(th);return}
   var id=th.dataset.id;
   $("frame").src="https://drive.google.com/file/d/"+id+"/preview";
   $("alt").href="https://drive.google.com/file/d/"+id+"/view";
-  $("modal").className="on";document.body.style.overflow="hidden";return}
+  $("modal").className="on"+(th.dataset.s==="1"?" v":"");document.body.style.overflow="hidden";return}
  if(e.target.id==="modal"||e.target.id==="close")shut();
 });
 $("more").onclick=function(){limit+=6;render()};
-function shut(){$("modal").className="";$("frame").src="";document.body.style.overflow=""}
+function shut(){$("modal").className="";$("frame").src="";if(!openTh)document.body.style.overflow=""}
 document.addEventListener("keydown",function(e){if(e.key==="Escape"){collapse();shut()}});
-document.addEventListener("visibilitychange",function(){
- document.querySelectorAll(".th[data-t=f]").forEach(function(th){var v=th.querySelector("video");
-  if(document.hidden)v.pause();else if(th.dataset.vis==="1"||th.classList.contains("open")){var p=v.play();if(p&&p.catch)p.catch(function(){})}})
-});
 $("dc").onclick=function(){var b=this;try{navigator.clipboard.writeText("rikzz.ae").then(function(){b.textContent="Copied: rikzz.ae"})}catch(x){}};
+["pointerdown","touchstart","keydown"].forEach(function(n){window.addEventListener(n,function once(){window.removeEventListener(n,once);document.querySelectorAll(".th iframe").forEach(pl)},{passive:true})});
+document.addEventListener("visibilitychange",function(){document.hidden?hideAll():showAll()});
+window.addEventListener("blur",hideAll);window.addEventListener("focus",showAll);
 $("yr").textContent=new Date().getFullYear();
 render();
 </script>
