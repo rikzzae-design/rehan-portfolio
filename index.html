@@ -247,7 +247,7 @@ document.addEventListener("click",function(e){
  if(h){var th=h.parentNode;
   if(th.dataset.t==="f"){expand(th);return}
   if(th.dataset.t==="y"){var yid=th.dataset.id;
-   $("frame").src="https://www.youtube.com/embed/"+yid+"?autoplay=1&rel=0&playsinline=1";
+   $("frame").src="https://www.youtube.com/embed/"+yid+"?autoplay=1&rel=0&playsinline=1&cc_load_policy=0";
    $("alt").href="https://www.youtube.com/watch?v="+yid;
    $("modal").className="on"+(th.dataset.s==="1"?" v":"");document.body.style.overflow="hidden";return}
   var id=th.dataset.id;
