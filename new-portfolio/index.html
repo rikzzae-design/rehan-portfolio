@@ -60,10 +60,6 @@ h3{font:700 20px Manrope,sans-serif;letter-spacing:-.045em;margin:0}
 .contact{display:flex;gap:24px;flex-wrap:wrap;margin-top:30px;position:relative;z-index:1;font-size:13px}
 .contact a{text-decoration:none;border-bottom:1px solid #71756a;padding-bottom:4px}.contact a:hover{color:var(--lime);border-color:var(--lime)}
 footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:30px 0 38px;color:var(--muted);font-size:11px;letter-spacing:.05em}
-#viewer{display:none;position:fixed;inset:0;z-index:50;background:rgba(12,13,11,.96);align-items:center;justify-content:center;padding:24px}
-#viewer.open{display:flex}#frame{width:min(1080px,100%);aspect-ratio:16/9;border:0;background:#000}
-#viewer.vertical #frame{width:min(400px,100%);height:min(82vh,760px);aspect-ratio:9/16}
-#close{position:absolute;top:18px;right:28px;color:white;font-size:34px;cursor:pointer;line-height:1}
 @media(max-width:850px){.shell{width:calc(100% - 40px)}.hero{grid-template-columns:1fr;gap:28px;padding:80px 0}.hero-aside{border-left:0;border-top:1px solid var(--line);padding:20px 0 0}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.shorts{grid-template-columns:repeat(3,minmax(0,1fr))}.pitch{padding:48px 34px}}
 @media(max-width:560px){.shell{width:calc(100% - 32px)}header{height:70px}nav{gap:13px}nav a{font-size:11px}.hero{padding:68px 0 62px}h1{font-size:clamp(48px,14vw,72px)}.hero-text{font-size:15px}.hero-foot{gap:12px;flex-direction:column}section{padding:58px 0}.section-top{display:block;margin-bottom:26px}.section-desc{text-align:left;margin-top:12px}.grid{grid-template-columns:1fr;gap:20px}.grid.shorts{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.personal{grid-template-columns:1fr;gap:34px}.personal .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pitch{padding:38px 24px}.contact{gap:18px}#viewer{padding:14px}#close{top:8px;right:14px}}
 </style>
@@ -93,7 +89,6 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
 </main>
 <footer><span>© <span id="year"></span> REHAN</span><span>VIDEO EDITING · MOTION DESIGN · ANIMATION</span></footer>
 </div>
-<div id="viewer" aria-hidden="true"><span id="close" role="button" tabindex="0" aria-label="Close video">×</span><iframe id="frame" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen title="Portfolio video"></iframe></div>
 <script>
 const media={
  gaming:[["wEokxh7aP3U","Gaming edit 01"],["T0JFL3bt5-g","Gaming edit 02"],["HhL7Pf-8jv8","Gaming edit 03"]],
@@ -106,7 +101,7 @@ function addCards(target,items,vertical=false,drive=false){
  const root=document.getElementById(target);
  items.forEach(([id,title])=>{
   const el=document.createElement("div");el.className="card";el.tabIndex=0;el.setAttribute("role","button");el.setAttribute("aria-label","Play "+title);
-  el.dataset.id=id;el.dataset.drive=drive?"1":"0";el.dataset.vertical=vertical?"1":"0";
+  el.dataset.id=id;el.dataset.drive=drive?"1":"0";el.dataset.vertical=vertical?"1":"0";el.dataset.title=title;
   const src=drive?"https://drive.google.com/thumbnail?id="+id+"&sz=w900":"https://i.ytimg.com/vi/"+id+"/hqdefault.jpg";
   el.innerHTML='<div class="thumb"><img loading="lazy" src="'+src+'" alt="'+title+' thumbnail"></div><div class="card-name">'+title+'</div>';
   root.appendChild(el);
@@ -114,10 +109,47 @@ function addCards(target,items,vertical=false,drive=false){
 }
 addCards("gaming",media.gaming);addCards("shorts",media.shorts,true);addCards("motion",media.motion,false,true);addCards("talking",media.talking.slice(0,2),false,true);addCards("experiments",media.experiments,false,true);
 const viewer=document.getElementById("viewer"),frame=document.getElementById("frame");
-function openCard(card){const id=card.dataset.id,drive=card.dataset.drive==="1",vertical=card.dataset.vertical==="1";viewer.classList.toggle("vertical",vertical);viewer.classList.add("open");viewer.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";frame.src=drive?"https://drive.google.com/file/d/"+id+"/preview":"https://www.youtube.com/embed/"+id+"?autoplay=1&rel=0&modestbranding=1";}
-function closeCard(){viewer.classList.remove("open","vertical");viewer.setAttribute("aria-hidden","true");frame.src="";document.body.style.overflow="";}
-document.addEventListener("click",e=>{const card=e.target.closest(".card");if(card){openCard(card);return}if(e.target.id==="viewer"||e.target.id==="close")closeCard();});
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeCard();if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("card")){e.preventDefault();openCard(e.target)}if((e.key==="Enter"||e.key===" ")&&e.target.id==="close"){e.preventDefault();closeCard()}});
+
+let activeCard=null;
+function playCard(card){
+ if(activeCard && activeCard!==card) restoreCard(activeCard);
+ if(activeCard===card){restoreCard(card);return;}
+ activeCard=card;
+ const id=card.dataset.id,drive=card.dataset.drive==="1";
+ const thumb=card.querySelector(".thumb");
+ const src=drive
+  ?"https://drive.google.com/file/d/"+id+"/preview"
+  :"https://www.youtube.com/embed/"+id+"?autoplay=1&rel=0&modestbranding=1";
+ const iframe=document.createElement("iframe");
+ iframe.src=src;
+ iframe.title=card.getAttribute("aria-label");
+ iframe.allow="autoplay; fullscreen; encrypted-media; picture-in-picture";
+ iframe.allowFullscreen=true;
+ iframe.style.cssText="width:100%;height:100%;display:block;border:0;background:#000;position:absolute;inset:0";
+ thumb.innerHTML="";
+ thumb.appendChild(iframe);
+ card.setAttribute("aria-label","Stop "+card.dataset.title);
+}
+function restoreCard(card){
+ const thumb=card.querySelector(".thumb");
+ const id=card.dataset.id,drive=card.dataset.drive==="1";
+ const title=card.dataset.title;
+ const src=drive
+  ?"https://drive.google.com/thumbnail?id="+id+"&sz=w900"
+  :"https://i.ytimg.com/vi/"+id+"/hqdefault.jpg";
+ thumb.innerHTML='<img loading="lazy" src="'+src+'" alt="'+title+' thumbnail">';
+ card.setAttribute("aria-label","Play "+title);
+ if(activeCard===card)activeCard=null;
+}
+document.addEventListener("click",e=>{
+ const card=e.target.closest(".card");
+ if(card){playCard(card);}
+});
+document.addEventListener("keydown",e=>{
+ if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("card")){
+  e.preventDefault();playCard(e.target);
+ }
+});
 document.getElementById("year").textContent=new Date().getFullYear();
 </script>
 </body>
