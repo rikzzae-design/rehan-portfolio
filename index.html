@@ -258,6 +258,10 @@ const viewer=document.getElementById("viewer");
 const frame=document.getElementById("viewer-frame");
 function openProject(card){
  const id=card.dataset.id;
+ if(card.dataset.kind==="instagram"){
+  window.open("https://www.instagram.com/reel/"+id+"/","_blank","noopener");
+  return;
+ }
  const vertical=card.dataset.vertical==="1";
  viewer.classList.toggle("vertical",vertical);
  viewer.classList.add("open");
