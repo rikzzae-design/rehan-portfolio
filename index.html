@@ -49,6 +49,9 @@ h2{font:700 clamp(30px,4vw,44px)/1.1 Manrope,sans-serif;letter-spacing:-.055em;m
 .thumb{position:relative;overflow:hidden;aspect-ratio:16/9;background:#171a21;border:1px solid var(--line);border-radius:13px}
 .tall .thumb{aspect-ratio:9/16}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .55s cubic-bezier(.2,.7,.2,1),opacity .3s}
+.instagram-thumb{height:100%;display:grid;place-content:center;gap:10px;text-align:center;background:radial-gradient(ellipse at 50% 38%,rgba(190,95,160,.28),transparent 48%),linear-gradient(145deg,#19151d,#101319)}
+.instagram-thumb strong{font:700 15px Manrope,sans-serif;color:#f3f4f6}
+.instagram-thumb span{font-size:30px;color:#c9a3ff}
 .work-card:hover .thumb img{transform:scale(1.045);opacity:.82}
 .thumb:after{content:"↗";position:absolute;right:13px;bottom:12px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(8,9,12,.78);border:1px solid rgba(255,255,255,.16);font-size:16px;color:#fff;opacity:0;transform:translateY(5px);transition:.25s}
 .work-card:hover .thumb:after,.work-card:focus-visible .thumb:after{opacity:1;transform:translateY(0)}
@@ -137,7 +140,7 @@ footer{padding:34px 0 42px;display:flex;justify-content:space-between;gap:20px;f
 </div>
 
 <div class="work-block">
-<div class="work-title"><h3>Short-form gaming videos</h3><span>Shorts</span></div>
+<div class="work-title"><h3>Short-form videos</h3><span>Short-form projects</span></div>
 <div class="grid tall" id="shorts-grid"></div>
 </div>
 
@@ -190,7 +193,8 @@ const projects = {
   {id:"BVpMKHm-_x8",title:"Gaming short 02"},
   {id:"-dda7kyjFg0",title:"Gaming short 03"},
   {id:"1aypvGxQ7cr20zt6bXpatHLUZok5O7-WL",title:"Short-form edits",kind:"drive"},
-  {id:"1SJpJPIzjd81b50FwXvH5KpcRmHZcMpJO",title:"Short-form edits",kind:"drive"}
+  {id:"1SJpJPIzjd81b50FwXvH5KpcRmHZcMpJO",title:"Short-form edits",kind:"drive"},
+  {id:"DTVPgitkqg3",title:"Short-form edit",kind:"instagram"}
  ],
  motion: [
   {id:"14Bqalapc3lMG563-Q4h6qBbIwQXmEPpC",title:"Motion design 01"},
@@ -229,9 +233,21 @@ function driveCard(item){
  card.innerHTML='<div class="thumb"><img loading="lazy" src="https://drive.google.com/thumbnail?id='+item.id+'&sz=w900" alt="'+item.title+' thumbnail"></div><div class="card-label">'+item.title+'</div>';
  return card;
 }
+function instagramCard(item){
+ const card=document.createElement("div");
+ card.className="work-card";
+ card.tabIndex=0;
+ card.setAttribute("role","button");
+ card.setAttribute("aria-label","Play "+item.title);
+ card.dataset.kind="instagram";
+ card.dataset.id=item.id;
+ card.dataset.vertical="1";
+ card.innerHTML='<div class="thumb"><div class="instagram-thumb"><span aria-hidden="true">◎</span><strong>Instagram Reel</strong></div></div><div class="card-label">'+item.title+'</div>';
+ return card;
+}
 function fill(id,items,kind,vertical=false){
  const target=document.getElementById(id);
- items.forEach(item=>target.appendChild(kind==="drive"?driveCard(item):youtubeCard(item,vertical)));
+ items.forEach(item=>target.appendChild(item.kind==="instagram"?instagramCard(item):item.kind==="drive"?driveCard(item):kind==="drive"?driveCard(item):youtubeCard(item,vertical)));
 }
 fill("gaming-grid",projects.gaming,"youtube");
 projects.shorts.forEach(item=>document.getElementById("shorts-grid").appendChild(item.kind==="drive"?driveCard(item):youtubeCard(item,true)));
@@ -249,7 +265,9 @@ function openProject(card){
  document.body.style.overflow="hidden";
  frame.src=card.dataset.kind==="youtube"
   ?"https://www.youtube.com/embed/"+id+"?autoplay=1&rel=0&modestbranding=1"
-  :"https://drive.google.com/file/d/"+id+"/preview";
+  :card.dataset.kind==="instagram"
+   ?"https://www.instagram.com/reel/"+id+"/embed"
+   :"https://drive.google.com/file/d/"+id+"/preview";
 }
 function closeProject(){
  viewer.classList.remove("open","vertical");
