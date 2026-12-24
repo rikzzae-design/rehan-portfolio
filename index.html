@@ -194,7 +194,7 @@ const projects = {
   {id:"-dda7kyjFg0",title:"Gaming short 03"},
   {id:"1aypvGxQ7cr20zt6bXpatHLUZok5O7-WL",title:"Short-form edits",kind:"drive"},
   {id:"1SJpJPIzjd81b50FwXvH5KpcRmHZcMpJO",title:"Short-form edits",kind:"drive"},
-  {id:"DTVPgitkqg3",title:"Short-form edit",kind:"instagram"}
+  {id:"1-3djsWdX4tSdyc5hHRlIKLADUPvX3vIF",title:"Short-form edits",kind:"drive"}
  ],
  motion: [
   {id:"14Bqalapc3lMG563-Q4h6qBbIwQXmEPpC",title:"Motion design 01"},
@@ -222,7 +222,7 @@ function youtubeCard(item,vertical=false){
  card.innerHTML='<div class="thumb"><img loading="lazy" src="https://i.ytimg.com/vi/'+item.id+'/hqdefault.jpg" alt="'+item.title+' thumbnail"></div><div class="card-label">'+item.title+'</div>';
  return card;
 }
-function driveCard(item){
+function driveCard(item,vertical=false){
  const card=document.createElement("div");
  card.className="work-card";
  card.tabIndex=0;
@@ -230,6 +230,7 @@ function driveCard(item){
  card.setAttribute("aria-label","Play "+item.title);
  card.dataset.kind="drive";
  card.dataset.id=item.id;
+ card.dataset.vertical=vertical?"1":"0";
  card.innerHTML='<div class="thumb"><img loading="lazy" src="https://drive.google.com/thumbnail?id='+item.id+'&sz=w900" alt="'+item.title+' thumbnail"></div><div class="card-label">'+item.title+'</div>';
  return card;
 }
@@ -250,7 +251,7 @@ function fill(id,items,kind,vertical=false){
  items.forEach(item=>target.appendChild(item.kind==="instagram"?instagramCard(item):item.kind==="drive"?driveCard(item):kind==="drive"?driveCard(item):youtubeCard(item,vertical)));
 }
 fill("gaming-grid",projects.gaming,"youtube");
-projects.shorts.forEach(item=>document.getElementById("shorts-grid").appendChild(item.kind==="drive"?driveCard(item):youtubeCard(item,true)));
+projects.shorts.forEach(item=>document.getElementById("shorts-grid").appendChild(item.kind==="drive"?driveCard(item,true):youtubeCard(item,true)));
 fill("motion-grid",projects.motion,"drive");
 fill("talking-grid",projects.talking.slice(0,1),"drive");
 fill("personal-motion-grid",projects.motion.slice(0,2),"drive");
@@ -258,10 +259,6 @@ const viewer=document.getElementById("viewer");
 const frame=document.getElementById("viewer-frame");
 function openProject(card){
  const id=card.dataset.id;
- if(card.dataset.kind==="instagram"){
-  window.open("https://www.instagram.com/reel/"+id+"/","_blank","noopener");
-  return;
- }
  const vertical=card.dataset.vertical==="1";
  viewer.classList.toggle("vertical",vertical);
  viewer.classList.add("open");
