@@ -188,7 +188,9 @@ const projects = {
  shorts: [
   {id:"SEdve1IhXlA",title:"Gaming short 01"},
   {id:"BVpMKHm-_x8",title:"Gaming short 02"},
-  {id:"-dda7kyjFg0",title:"Gaming short 03"}
+  {id:"-dda7kyjFg0",title:"Gaming short 03"},
+  {id:"1aypvGxQ7cr20zt6bXpatHLUZok5O7-WL",title:"Short-form edits",kind:"drive"},
+  {id:"1SJpJPIzjd81b50FwXvH5KpcRmHZcMpJO",title:"Short-form edits",kind:"drive"}
  ],
  motion: [
   {id:"14Bqalapc3lMG563-Q4h6qBbIwQXmEPpC",title:"Motion design 01"},
@@ -232,9 +234,9 @@ function fill(id,items,kind,vertical=false){
  items.forEach(item=>target.appendChild(kind==="drive"?driveCard(item):youtubeCard(item,vertical)));
 }
 fill("gaming-grid",projects.gaming,"youtube");
-fill("shorts-grid",projects.shorts,"youtube",true);
+projects.shorts.forEach(item=>document.getElementById("shorts-grid").appendChild(item.kind==="drive"?driveCard(item):youtubeCard(item,true)));
 fill("motion-grid",projects.motion,"drive");
-fill("talking-grid",projects.talking.slice(0,3),"drive");
+fill("talking-grid",projects.talking.slice(0,1),"drive");
 fill("personal-motion-grid",projects.motion.slice(0,2),"drive");
 const viewer=document.getElementById("viewer");
 const frame=document.getElementById("viewer-frame");
