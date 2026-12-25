@@ -16,6 +16,10 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:32px}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+.cursor-glow{position:fixed;left:0;top:0;width:190px;height:190px;border-radius:50%;pointer-events:none;z-index:0;opacity:0;background:radial-gradient(circle,rgba(140,168,255,.13) 0%,rgba(140,168,255,.07) 30%,rgba(140,168,255,0) 72%);transform:translate3d(-50%,-50%,0);transition:opacity .25s ease;will-change:left,top}
+body.cursor-active .cursor-glow{opacity:1}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.wrap{position:relative;z-index:1}}
+@media(hover:none),(prefers-reduced-motion:reduce){.cursor-glow{display:none}}
 a{color:inherit}
 .wrap{width:min(var(--max),calc(100% - 52px));margin:auto}
 header.top{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
@@ -127,6 +131,7 @@ footer{padding:34px 0 42px;display:flex;justify-content:space-between;gap:20px;f
 </style>
 </head>
 <body>
+<div class="cursor-glow" aria-hidden="true"></div>
 <div class="wrap">
 <header class="top">
 <a class="brand" href="#">REHAN<span>.</span></a>
@@ -313,6 +318,15 @@ document.addEventListener("keydown",event=>{
  }
 });
 document.getElementById("year").textContent=new Date().getFullYear();
+const cursorGlow=document.querySelector(".cursor-glow");
+if(cursorGlow&&window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches){
+ document.addEventListener("pointermove",event=>{
+  cursorGlow.style.left=event.clientX+"px";
+  cursorGlow.style.top=event.clientY+"px";
+  document.body.classList.add("cursor-active");
+ },{passive:true});
+ document.addEventListener("pointerleave",()=>document.body.classList.remove("cursor-active"));
+}
 </script>
 </body>
 </html>
