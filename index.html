@@ -167,6 +167,11 @@ footer{padding:34px 0 42px;display:flex;justify-content:space-between;gap:20px;f
 </div>
 
 <div class="work-block">
+<div class="work-title"><h3>Long-form videos</h3><span>1 video</span></div>
+<div class="grid" id="longform-grid"></div>
+</div>
+
+<div class="work-block">
 <div class="work-title"><h3>Short-form videos</h3><span>Short-form projects</span></div>
 <div class="grid tall" id="shorts-grid"></div>
 </div>
@@ -210,6 +215,9 @@ footer{padding:34px 0 42px;display:flex;justify-content:space-between;gap:20px;f
 
 <script>
 const projects = {
+ longForm: [
+  {id:"12kKEskB1lzn2rGepFIr1quxAHUcu7jiq",title:"Long-form edit 01",kind:"drive"}
+ ],
  gaming: [
   {id:"wEokxh7aP3U",title:"Gaming edit 01"},
   {id:"T0JFL3bt5-g",title:"Gaming edit 02"},
@@ -278,6 +286,7 @@ function fill(id,items,kind,vertical=false){
  items.forEach(item=>target.appendChild(item.kind==="instagram"?instagramCard(item):item.kind==="drive"?driveCard(item):kind==="drive"?driveCard(item):youtubeCard(item,vertical)));
 }
 fill("gaming-grid",projects.gaming,"youtube");
+fill("longform-grid",projects.longForm,"drive");
 projects.shorts.forEach(item=>document.getElementById("shorts-grid").appendChild(item.kind==="drive"?driveCard(item,true):youtubeCard(item,true)));
 fill("motion-grid",projects.motion,"drive");
 fill("talking-grid",projects.talking.slice(0,1),"drive");
