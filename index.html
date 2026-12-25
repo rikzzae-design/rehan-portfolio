@@ -87,7 +87,9 @@ footer{padding:34px 0 42px;display:flex;justify-content:space-between;gap:20px;f
 #viewer{position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:20;display:none;align-items:center;justify-content:center;padding:24px}
 #viewer.open{display:flex}
 #viewer-frame{width:min(1080px,100%);aspect-ratio:16/9;background:#000;border:0;border-radius:10px}
+#viewer-video{display:none;width:min(1080px,100%);max-height:82vh;aspect-ratio:16/9;object-fit:contain;background:#000;border-radius:10px}
 #viewer.vertical #viewer-frame{width:min(410px,100%);height:min(82vh,760px);aspect-ratio:9/16}
+#viewer.vertical #viewer-video{width:min(410px,100%);height:min(82vh,760px);aspect-ratio:9/16}
 #viewer-close{position:absolute;top:22px;right:28px;font:400 34px/1 "DM Sans";color:#fff;cursor:pointer;padding:8px}
 #viewer-close:hover{color:var(--accent)}
 #viewer-caption{position:absolute;bottom:16px;color:#aeb3bd;font-size:12px}
@@ -218,6 +220,7 @@ footer{padding:34px 0 42px;display:flex;justify-content:space-between;gap:20px;f
 <div id="viewer" aria-hidden="true">
 <span id="viewer-close" role="button" tabindex="0" aria-label="Close video">×</span>
 <iframe id="viewer-frame" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen title="Selected portfolio video"></iframe>
+<video id="viewer-video" controls autoplay loop muted playsinline preload="metadata" title="Selected portfolio video"></video>
 <div id="viewer-caption">Press Esc to close</div>
 </div>
 
@@ -302,6 +305,7 @@ fill("personal-motion-grid",projects.motion.slice(0,2),"drive");
 fill("personal-motion-grid",[{id:"1kgio3HIRdlF7cGdgvLcIsSlX8xH_6spv",title:"Personal motion project",kind:"drive"}],"drive");
 const viewer=document.getElementById("viewer");
 const frame=document.getElementById("viewer-frame");
+const driveVideo=document.getElementById("viewer-video");
 function openProject(card){
  const id=card.dataset.id;
  const vertical=card.dataset.vertical==="1";
@@ -309,16 +313,32 @@ function openProject(card){
  viewer.classList.add("open");
  viewer.setAttribute("aria-hidden","false");
  document.body.style.overflow="hidden";
- frame.src=card.dataset.kind==="youtube"
-  ?"https://www.youtube.com/embed/"+id+"?autoplay=1&rel=0&modestbranding=1"
-  :card.dataset.kind==="instagram"
-   ?"https://www.instagram.com/reel/"+id+"/embed"
-   :"https://drive.google.com/file/d/"+id+"/preview";
+ if(card.dataset.kind==="drive"){
+  frame.src="";
+  frame.style.display="none";
+  driveVideo.style.display="block";
+  driveVideo.src="https://drive.google.com/uc?export=download&id="+id;
+  driveVideo.play().catch(()=>{});
+ }else{
+  driveVideo.pause();
+  driveVideo.removeAttribute("src");
+  driveVideo.load();
+  driveVideo.style.display="none";
+  frame.style.display="block";
+  frame.src=card.dataset.kind==="youtube"
+   ?"https://www.youtube.com/embed/"+id+"?autoplay=1&loop=1&playlist="+id+"&rel=0&modestbranding=1"
+   :"https://www.instagram.com/reel/"+id+"/embed";
+ }
 }
 function closeProject(){
  viewer.classList.remove("open","vertical");
  viewer.setAttribute("aria-hidden","true");
  frame.src="";
+ driveVideo.pause();
+ driveVideo.removeAttribute("src");
+ driveVideo.load();
+ driveVideo.style.display="none";
+ frame.style.display="block";
  document.body.style.overflow="";
 }
 document.addEventListener("click",event=>{
