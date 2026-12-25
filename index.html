@@ -351,7 +351,7 @@ const previewObserver=new IntersectionObserver(entries=>{
    if(image)image.style.opacity="";
   }
  });
-},{threshold:0.35});
+},{threshold:0.35,rootMargin:"2500px 0px"});
 document.querySelectorAll("#work .work-card").forEach(card=>previewObserver.observe(card));
 
 const viewer=document.getElementById("viewer");
