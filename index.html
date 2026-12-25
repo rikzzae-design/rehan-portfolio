@@ -328,13 +328,7 @@ const previewObserver=new IntersectionObserver(entries=>{
     preview.allow="autoplay; encrypted-media; picture-in-picture";
     preview.title=card.getAttribute("aria-label")||"Muted video preview";
    }else if(card.dataset.kind==="drive"){
-    preview=document.createElement("video");
-    preview.src="https://drive.google.com/uc?export=download&id="+card.dataset.id;
-    preview.autoplay=true;
-    preview.muted=true;
-    preview.loop=true;
-    preview.playsInline=true;
-    preview.preload="none";
+    return;
    }else{return}
    preview.className="thumb-preview";
    thumb.appendChild(preview);
@@ -369,11 +363,12 @@ function openProject(card){
  viewer.setAttribute("aria-hidden","false");
  document.body.style.overflow="hidden";
  if(card.dataset.kind==="drive"){
-  frame.src="";
-  frame.style.display="none";
-  driveVideo.style.display="block";
-  driveVideo.src="https://drive.google.com/uc?export=download&id="+id;
-  driveVideo.play().catch(()=>{});
+  driveVideo.pause();
+  driveVideo.removeAttribute("src");
+  driveVideo.load();
+  driveVideo.style.display="none";
+  frame.style.display="block";
+  frame.src="https://drive.google.com/file/d/"+id+"/preview";
  }else{
   driveVideo.pause();
   driveVideo.removeAttribute("src");
